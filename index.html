@@ -663,9 +663,13 @@ function movementClock(value){
 }
 function movementStayTimes(m){
  if(m.type!=='Servicio'||(!m.entry&&!m.exit&&!m.parkingId))return '';
- const entryDay=movementDay(m.entry),exitDay=movementDay(m.exit),crossesDay=!!entryDay&&!!exitDay&&entryDay!==exitDay;
- const format=(value,day)=>{const time=movementClock(value);return time?'<time>'+esc(crossesDay?movementDisplayDay(day)+' '+time:time)+'</time>':'Sin registrar';};
- return '<div class="move-stay-times"><span>Entrada: '+format(m.entry,entryDay)+'</span><span>Salida: '+format(m.exit,exitDay)+'</span></div>';
+ const format=value=>{
+  const day=movementDay(value),time=movementClock(value);
+  if(!time)return 'Sin registrar';
+  if(!day)return '<time datetime="'+esc(time)+'">'+esc(time)+'</time> (fecha sin registrar)';
+  return '<time datetime="'+esc(day+'T'+time)+'">'+esc(movementDisplayDay(day)+' '+time)+'</time>';
+ };
+ return '<div class="move-stay-times"><span>Entrada: '+format(m.entry)+'</span><span>Salida: '+format(m.exit)+'</span></div>';
 }
 function consumptionDetailRows(m){
  const d=movementValidation(m),missing='Sin registrar';
