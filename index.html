@@ -241,7 +241,25 @@
 @media(max-width:900px){.stay-view .content{padding:14px 20px 24px}.stay-card{padding:20px}.stay-register{padding:18px}}
 @media(max-width:700px){.stay-view .topbar{display:flex}.stay-view .content{padding:14px 14px 24px}.stay-register{grid-template-columns:1fr;padding:15px}.stay-card{padding:16px}.stay-view .account-context{min-height:auto;padding:16px;gap:9px}.stay-head .btn{flex:none}}
 </style>
-<style>.stay-media-label,.stay-view .media-label{display:none}.stay-view .stay-media-label{display:inline}</style></head>
+<style>.stay-media-label,.stay-view .media-label{display:none}.stay-view .stay-media-label{display:inline}</style><style>
+/* Ticket support conversion demo */
+.ticket-demo-note{margin-bottom:22px}.ticket-conversion-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:24px}.ticket-conversion-option{display:flex;align-items:center;gap:16px;border:1px solid var(--border);border-radius:16px;padding:22px;background:white;color:var(--text);text-align:left}.ticket-conversion-option>span:nth-child(2){flex:1;min-width:0}.ticket-conversion-option strong{display:block;font-size:16px;line-height:1.4}.ticket-conversion-option small{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:6px}.ticket-conversion-option>.icon{width:18px}.ticket-conversion-option.selected{border-color:var(--pink);background:#fff5fa;box-shadow:0 0 0 1px var(--pink)}.ticket-support-search{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:16px;align-items:end;margin-top:24px}.ticket-support-search .btn{min-height:48px}.ticket-support-results{margin-top:22px}.ticket-support-placeholder{padding:36px 20px;text-align:center;border:1px dashed var(--line);border-radius:12px;margin-top:24px;color:var(--muted)}.ticket-support-placeholder>.icon{width:30px;height:30px;margin-bottom:10px}.ticket-support-placeholder h3{color:var(--text)}.ticket-support-panel table{min-width:940px}.ticket-support-panel td{font-size:13px}.ticket-support-panel td .btn{white-space:nowrap}.ticket-support-panel h2{overflow-wrap:anywhere}.ticket-support-panel .section-head{align-items:flex-start}#accountNav [data-nav="tickets"]{line-height:1.4}
+@media(max-width:1000px){.ticket-conversion-options{grid-template-columns:1fr}.ticket-support-search{grid-template-columns:1fr 1fr}.ticket-support-search>.btn{grid-column:1/-1}}
+@media(max-width:600px){.ticket-support-search{grid-template-columns:1fr}.ticket-conversion-option{padding:18px;gap:12px}.ticket-support-panel{padding:18px}.ticket-support-panel .result-heading{display:block}}
+</style>
+<style>
+/* Keep virtual-ticket labels, controls and actions aligned. */
+#supportVirtualFiltersForm.ticket-virtual-filters{display:grid;grid-template-columns:minmax(150px,1fr) minmax(145px,.85fr) minmax(210px,1.2fr) auto;align-items:start;gap:14px;margin-bottom:8px}
+#supportVirtualFiltersForm .field{display:grid;grid-template-rows:21px 48px;align-content:start;min-width:0;gap:7px}
+#supportVirtualFiltersForm .field label{line-height:21px;margin:0}
+#supportVirtualFiltersForm input,#supportVirtualFiltersForm select{height:48px;min-height:48px;padding:10px 14px}
+#supportVirtualFiltersForm .btn{height:48px;min-height:48px;white-space:nowrap;padding:10px 14px}
+.ticket-filter-actions{display:flex;gap:10px;align-items:center;align-self:start;margin-top:28px}
+.ticket-number-help{margin:0 0 14px;line-height:1.5}
+@media(max-width:1200px){#supportVirtualFiltersForm.ticket-virtual-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.ticket-filter-actions{grid-column:1/-1;justify-content:flex-end;margin-top:0}}
+@media(max-width:700px){#supportVirtualFiltersForm.ticket-virtual-filters{grid-template-columns:minmax(0,1fr)}.ticket-filter-actions{justify-content:stretch}.ticket-filter-actions .btn{flex:1}}
+</style>
+</head>
 <body>
 <main class="login-screen" id="loginScreen" aria-labelledby="loginTitle">
  <section class="login-card" id="recoveryCard" hidden>
@@ -291,7 +309,7 @@
   <button data-nav="wallet" disabled><span data-icon="wallet"></span>Billetera</button>
   <button data-nav="moves" disabled><span data-icon="list"></span>Movimientos</button>
   <button type="button" data-nav="discounts" disabled><span data-icon="ticket"></span>Descuentos de Estadías</button>
-<button data-nav="tickets" disabled aria-disabled="true"><span data-icon="ticket"></span>Tickets en curso <span class="badge amber">Pendiente</span></button>
+<button type="button" data-nav="tickets"><span data-icon="ticket"></span>Soporte tickets presentes igor</button>
   <button data-nav="media" disabled><span data-icon="car"></span><span class="media-label">Medios de acceso</span><span class="stay-media-label">Mis medios</span></button>
   <button data-nav="settings" disabled><span data-icon="settings"></span>Ajustes</button>
  </nav>
@@ -512,7 +530,7 @@ let rechargeAmount=1000;
 
 let selectedId=null, view='search', mode='document', lastSearchKind='document', lastQuery='', results=[], dataTab='personal',walletTab='cards',moveTab='all',searchVersion=0,toastTimer,cashDraft=null,sequence=1000;
 const current=()=>accounts.find(a=>a.id===selectedId);
-const labels={home:'Ayudar al cliente',data:'Datos de la cuenta',wallet:'Billetera',moves:'Movimientos',discounts:'Descuentos de Estadías',tickets:'Tickets en curso',media:'Medios de acceso',settings:'Ajustes',search:'Buscar cliente'};
+const labels={home:'Ayudar al cliente',data:'Datos de la cuenta',wallet:'Billetera',moves:'Movimientos',discounts:'Descuentos de Estadías',tickets:'Soporte tickets presentes igor',media:'Medios de acceso',settings:'Ajustes',search:'Buscar cliente'};
 const searchOptions={
  document:{label:'Cédula / RUC',hint:'Ingresa los 10 dígitos de la cédula o los 13 del RUC.',example:'1712345675',inputMode:'numeric'},
  email:{label:'Correo',hint:'Ingresa el correo completo de acceso o el registrado en la cuenta.',example:'stalin@ejemplo.com',inputMode:'email'},
@@ -547,7 +565,7 @@ function renderNav(){ $('#supportApp').classList.toggle('stay-view',view==='disc
 function closeMenu(){$('#sidebar').classList.remove('open');$('#shade').classList.remove('open');$('#menuToggle').setAttribute('aria-expanded','false');}
 let demoSignedIn=false;
 function showModule(accountsOpen){$('#loginScreen').hidden=demoSignedIn;$('#moduleHome').hidden=!demoSignedIn||accountsOpen;$('#supportApp').hidden=!demoSignedIn||!accountsOpen;document.title=!demoSignedIn?'IGOR · Iniciar sesión':accountsOpen?'IGOR · Gestión de cuentas':'IGOR · Administración';closeMenu();window.scrollTo({top:0,behavior:'instant'});}
-function go(next){if(next==='tickets')return;if(next!=='search'&&!current())return;showModule(true);view=next;if(next==='search')selectedId=null;$('#searchView').hidden=next!=='search';$('#workspace').hidden=next==='search';renderNav();setSteps(next==='search'?(lastQuery?2:1):3);closeMenu();if(next!=='search'){renderContextFixed();renderView();}else if(lastQuery){results=searchAccounts(lastQuery,lastSearchKind);renderResults();}window.scrollTo({top:0,behavior:'instant'});}
+function go(next){if(next!=='search'&&!current())return;showModule(true);view=next;if(next==='search')selectedId=null;$('#searchView').hidden=next!=='search';$('#workspace').hidden=next==='search';renderNav();setSteps(next==='search'?(lastQuery?2:1):3);closeMenu();if(next!=='search'){renderContextFixed();renderView();}else if(lastQuery){results=searchAccounts(lastQuery,lastSearchKind);renderResults();}window.scrollTo({top:0,behavior:'instant'});}
 let renderGroupedSearchEmail=null;
 function renderResults(){
  const kind=lastSearchKind,label=searchOptions[kind].label;
@@ -575,12 +593,12 @@ async function doSearch(event,kind=mode){
  if(version!==searchVersion||view!=='search')return;
  results=searchAccounts(value,kind);renderResults();
 }
-function selectAccount(id){accessMediaFilter={type:'',id:''};stayDraft={};stayTab='apply';stayPage=1;selectedId=id;dataTab='personal';walletTab='cards';moveTab='all';cardAttemptStatus='all';movementDateRange={from:'',to:''};go('home');}
+function selectAccount(id){supportVirtualFilters={zone:'',system:'',number:''};ticketSupportMode='physical';ticketSupportQuery={zone:'Aeropuerto',number:'457267',searched:false};accessMediaFilter={type:'',id:''};stayDraft={};stayTab='apply';stayPage=1;selectedId=id;dataTab='personal';walletTab='cards';moveTab='all';cardAttemptStatus='all';movementDateRange={from:'',to:''};go('home');}
 function renderContext(){const a=current();$('#context').innerHTML=`<div class="panel account-context"><div class="account-symbol">${ico(a.kind==='Empresa'?'accounts':'user')}</div><div class="identity"><span class="eyebrow" style="display:block;margin-bottom:3px">Estás atendiendo esta cuenta</span><h2>${esc(a.name)}${view==='data'?btn(ico('edit'),'edit-account-name','text','aria-label="Editar nombre de la cuenta" title="Editar nombre de la cuenta"'):''}</h2><div class="small muted">${a.id} · Titular: ${esc(a.holder)}</div><div class="small muted">${esc(a.email)} · ${a.docType}: ${esc(a.document)}</div></div><div>${status(a.state)}</div><div class="context-money"><span>Saldo disponible</span><strong>${money(a.balance)}</strong></div><button class="btn" data-nav="search">Cambiar cuenta</button></div>${a.state!=='Activa'?`<div class="notice warning" style="margin-bottom:22px">${ico('info')}<span>Esta cuenta está inactiva. Puedes consultar su información. Para modificarla, solicita revisión al responsable.</span></div>`:''}`;}
 function renderContextFixed(){const a=current();if(!a)return;$('#context').innerHTML=`<div class="panel account-context"><div class="account-symbol">${ico(a.kind==='Empresa'?'accounts':'user')}</div><div class="identity"><span class="eyebrow" style="display:block;margin-bottom:3px">Est�s atendiendo esta cuenta</span><h2>${esc(a.name)}</h2><div class="small muted account-id-line">${a.id}</div><div class="small muted account-name-line">Nombre de la cuenta: ${esc(a.name)}</div><div class="small muted">${esc(a.email)} � ${a.docType}: ${esc(a.document)}</div></div><div>${status(a.state)}</div><div class="context-money"><span>Saldo disponible</span><strong>${money(a.balance)}</strong></div><button class="btn" data-nav="search">Cambiar cuenta</button></div>${a.state!=='Activa'?`<div class="notice warning" style="margin-bottom:22px">${ico('info')}<span>Esta cuenta est� inactiva. Puedes consultar su informaci�n. Para modificarla, solicita revisi�n al responsable.</span></div>`:''}`;}
 function renderHomeFixed(){const a=current(),html=renderHome();return html.replace('Confirma el titular','Confirma el nombre de la cuenta').replace(/(<strong>Confirma el nombre de la cuenta<\/strong><p>)[^<]*(<\/p>)/,'$1'+esc(a.name)+'$2').replace(/(<strong>Confirma el n[^<]*<\/strong><p>)[^<]*(<\/p>)/,'$1'+esc(a.id)+'$2');}
-function task(icon,title,desc,action){const pending=action==='go-tickets';return `<button class="task" ${pending?'disabled aria-disabled="true"':'data-action="'+action+'"'}><span class="task-top"><span class="task-icon">${ico(icon)}</span>${pending?'<span class="badge amber" style="margin-left:auto">Pendiente</span>':ico('arrow')}</span><b>${pending?'Tickets en curso':title}</b><small>${pending?'Pendiente por implementar':desc}</small></button>`;}
-function renderHome(){const a=current();return `<div class="section-head"><div><h1>¿Qué necesita el cliente?</h1><p>Elige una opción. Los cambios se aplicarán solo a ${esc(a.name)}.</p></div></div><div class="task-grid">${task('user','Corregir sus datos','Nombre, correo, documento o facturación.','go-data')}${task('money','Recargar saldo en efectivo','Ingresa el monto y revisa antes de confirmar.','cash')}${task('ticket','Revisar un ticket','Consulta entradas o vincula un ticket físico.','go-tickets')}${task('car','Revisar un vehículo','Placas y apertura automática de barrera.','go-media')}${task('list','Revisar un cobro','Consulta consumos y movimientos de billetera.','go-moves')}${task('card','Revisar una tarjeta','Estado del medio de pago y actualización.','go-wallet')}</div><div class="overview-bottom"><article class="panel pad"><div class="section-head"><h2>Últimos movimientos</h2>${btn('Ver todos','go-moves','text')}</div>${visibleAccountMovements(a,'all').length?visibleAccountMovements(a,'all').slice(0,3).map(m=>`<div class="row"><div><strong>${esc(m.concept)}</strong><p>${esc(m.date)} · Billetera</p></div><strong>${movementShownAmount(m)>0?'+ ':movementShownAmount(m)<0?'− ':''}${money(Math.abs(movementShownAmount(m)))}</strong></div>`).join(''):'<p class="muted small">Esta cuenta no tiene movimientos registrados en la demostración.</p>'}</article><article class="panel pad"><h2>Antes de hacer un cambio</h2><div class="row"><div class="flex">${ico('user')}<div><strong>Confirma el titular</strong><p>${esc(a.holder)} · ${esc(a.document)}</p></div></div></div><div class="row"><div class="flex">${ico('accounts')}<div><strong>Confirma el número de cuenta</strong><p>${a.id} · ${esc(a.name)}</p></div></div></div><div class="row"><div class="flex">${ico('shield')}<div><strong>Revisa el resumen final</strong><p>No solicites contraseñas ni códigos de tarjetas.</p></div></div></div></article></div>`;}
+function task(icon,title,desc,action){return `<button type="button" class="task" data-action="${action}"><span class="task-top"><span class="task-icon">${ico(icon)}</span>${ico('arrow')}</span><b>${title}</b><small>${desc}</small></button>`;}
+function renderHome(){const a=current();return `<div class="section-head"><div><h1>¿Qué necesita el cliente?</h1><p>Elige una opción. Los cambios se aplicarán solo a ${esc(a.name)}.</p></div></div><div class="task-grid">${task('user','Corregir sus datos','Nombre, correo, documento o facturación.','go-data')}${task('money','Recargar saldo en efectivo','Ingresa el monto y revisa antes de confirmar.','cash')}${task('ticket','Soporte tickets presentes igor','Convierte tickets físicos a virtuales o virtuales a físicos.','go-tickets')}${task('car','Revisar un vehículo','Placas y apertura automática de barrera.','go-media')}${task('list','Revisar un cobro','Consulta consumos y movimientos de billetera.','go-moves')}${task('card','Revisar una tarjeta','Estado del medio de pago y actualización.','go-wallet')}</div><div class="overview-bottom"><article class="panel pad"><div class="section-head"><h2>Últimos movimientos</h2>${btn('Ver todos','go-moves','text')}</div>${visibleAccountMovements(a,'all').length?visibleAccountMovements(a,'all').slice(0,3).map(m=>`<div class="row"><div><strong>${esc(m.concept)}</strong><p>${esc(m.date)} · Billetera</p></div><strong>${movementShownAmount(m)>0?'+ ':movementShownAmount(m)<0?'− ':''}${money(Math.abs(movementShownAmount(m)))}</strong></div>`).join(''):'<p class="muted small">Esta cuenta no tiene movimientos registrados en la demostración.</p>'}</article><article class="panel pad"><h2>Antes de hacer un cambio</h2><div class="row"><div class="flex">${ico('user')}<div><strong>Confirma el titular</strong><p>${esc(a.holder)} · ${esc(a.document)}</p></div></div></div><div class="row"><div class="flex">${ico('accounts')}<div><strong>Confirma el número de cuenta</strong><p>${a.id} · ${esc(a.name)}</p></div></div></div><div class="row"><div class="flex">${ico('shield')}<div><strong>Revisa el resumen final</strong><p>No solicites contraseñas ni códigos de tarjetas.</p></div></div></div></article></div>`;}
 function dataValues(pairs){return `<div class="form-grid">${pairs.map(([k,v])=>`<div class="data-value"><span>${k}</span><strong>${esc(v||'Sin registrar')}</strong></div>`).join('')}</div>`;}
 function renderData(){
  const a=current();let body='';
@@ -771,7 +789,168 @@ function renderMoves(){
  const a=current(),promos=moveTab==='promos',attempts=moveTab==='card-attempts',visibleMoves=visibleAccountMovements(a),attemptRows=attempts?visibleCardAttempts(a):[];
  return `<div class="section-head"><div><h1>Movimientos</h1><p>Pagos, devoluciones, recargas y transferencias de la billetera.</p></div>${btn(ico('download')+' Descargar listado',attempts?'export-card-attempts':promos?'export-promos':'export-moves')}</div><div class="subtabs">${[['all','Todos'],['consumptions','Consumos y devoluciones'],['promos','Historial de Códigos Promocionales'],['card-attempts','Pendientes y rechazados']].map(([k,l])=>`<button data-move-tab="${k}" class="${moveTab===k?'active':''}" aria-pressed="${moveTab===k}">${l}</button>`).join('')}</div>${renderMovementDateFilter(attempts?attemptRows.length:promos?visibleMovementPromos(a).length:visibleMoves.length)}${attempts?renderCardAttempts(attemptRows):promos?renderPromoHistory():`<div class="notice" style="margin-bottom:20px">${ico('info')}<span>Abre el detalle de cada consumo para consultar la estadía. Si tiene validación, se muestran también sus datos. Observaciones incluye únicamente el nombre del responsable de la validación. El pago original no se borra. Cada descuento y devolución aparece por separado, con el importe que vuelve al saldo.</span></div><details class="panel pad" style="margin-bottom:20px"><summary style="cursor:pointer;font-weight:700">Ejemplos de las capturas: sin validación y con validación</summary><p class="small muted" style="margin-top:10px">Referencias de demostración. No pertenecen al historial de esta cuenta, no se exportan y no cambian su saldo. Los ejemplos contienen todos los datos de consumo y validación de las capturas.</p><div class="form-actions" style="margin-top:12px">${btn('Ver consumo sin validación','move-detail','',`data-id="REF-CONSUMO-SIN-VALIDACION"`)}${btn('Ver consumo con validación','move-detail','',`data-id="REF-CONSUMO-VALIDADO"`)}</div></details>${movesTable(visibleMoves)}`}`;
 }
-function renderTickets(){const a=current();return `<div class="section-head"><div><h1>Tickets en curso</h1><p>Entradas sin salida registradas en esta cuenta.</p></div>${btn(ico('link')+' Vincular ticket físico','ticket-search','primary')}</div>${a.tickets.length?`<div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Parqueadero</th><th>Entrada</th><th>Vehículo</th><th>Acción</th></tr></thead><tbody>${a.tickets.map(t=>`<tr><td><strong>${esc(t.id)}</strong><small>Virtual · En curso</small></td><td>${esc(t.zone)}<small>${esc(t.equipment)}</small></td><td>${esc(t.date)}</td><td><span class="plate">${esc(t.plate)}</span></td><td>${btn('Revisar ticket','ticket-detail','',`data-id="${t.id}"`)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="panel empty">'+ico('ticket')+'<h2>No hay tickets en curso</h2><p>Si el cliente tiene un ticket físico, puedes buscarlo para vincularlo.</p></div>'}`;}
+// Demonstration only: all conversions stay in memory until the page is reloaded.
+const supportParkingSystems=Object.freeze({"Aeropuerto":"MEYPAR","Quicentro Sur":"TGW","Lote HDV":"SITECPARKING"});
+let ticketSupportMode='physical', ticketSupportQuery={zone:'Aeropuerto',number:'457267',searched:false}, supportTicketSequence=0, supportVirtualFilters={zone:'',system:'',number:''};
+const supportPhysicalTickets=[
+ {key:'PHY-A15-457267',id:'457267',zone:'Aeropuerto',equipment:'Entrada 15',date:'09/12/2026 08:15',plate:'PBA1234',medium:'Ticket físico · dispensador',state:'Abierto'},
+ {key:'PHY-A02-457267',id:'457267',zone:'Aeropuerto',equipment:'Entrada 2',date:'09/12/2026 09:32',plate:'PBC5678',medium:'Ticket físico · dispensador',state:'Abierto'},
+ {key:'PHY-Q01-20261209100500103',id:'20261209100500103',zone:'Quicentro Sur',equipment:'Entrada 1',date:'09/12/2026 10:05',plate:'GBA2020',medium:'Ticket físico · dispensador',state:'Abierto'},
+ {key:'PHY-H03-832150',id:'832150',zone:'Lote HDV',equipment:'Entrada 3',date:'09/12/2026 11:20',plate:'PDE9012',medium:'Ticket físico · dispensador',state:'Abierto'}
+];
+// Seed a mix of parking facilities and entry media, including a closed record.
+supportPhysicalTickets.forEach(t=>{t.system=supportParkingSystems[t.zone];});
+accounts.forEach(a=>a.tickets.forEach(t=>{t.state=t.state||'Abierto';t.medium=t.medium||('Lectura de placa · '+t.plate);if(t.id==='TK-4102'){t.id='20261126175500766';t.system='TGW';t.zone='Quicentro Sur';t.date='26/11/2026 17:55';}}));
+accounts.find(a=>a.id==='IG-1001')?.tickets.push(
+ {id:'76421538',system:'MEYPAR',zone:'Aeropuerto',equipment:'Entrada 1',date:'09/12/2026 09:10',plate:'PBA1234',medium:'Código QR · QR-DEMO-1001',state:'Abierto'},
+ {id:'20261209081000101',system:'TGW',zone:'Quicentro Sur',equipment:'Entrada 2',date:'09/12/2026 08:10',plate:'PBA1234',medium:'Lectura de placa · PBA1234',state:'Abierto'},
+ {id:'20261209092000102',system:'TGW',zone:'Quicentro Sur',equipment:'Entrada 3',date:'09/12/2026 09:20',plate:'PBA1234',medium:'Código QR · QR-DEMO-1001',state:'Abierto'},
+ {id:'654321',system:'MEYPAR',zone:'Aeropuerto',equipment:'Entrada 4',date:'09/12/2026 10:05',plate:'PBA1234',medium:'Tarjeta MIFARE / NFC · NFC-DEMO-1001',state:'Abierto'},
+ {id:'7654321',system:'MEYPAR',zone:'Aeropuerto',equipment:'Entrada 1',date:'09/12/2026 10:35',plate:'PBA1234',medium:'Lectura de placa · PBA1234',state:'Abierto'},
+ {id:'832152',system:'SITECPARKING',zone:'Lote HDV',equipment:'Entrada 2',date:'09/12/2026 11:00',plate:'PBA1234',medium:'Código QR · QR-DEMO-1001',state:'Abierto'},
+ {id:'8432167',system:'SITECPARKING',zone:'Lote HDV',equipment:'Entrada 3',date:'09/12/2026 11:15',plate:'PBA1234',medium:'Tarjeta MIFARE / NFC · NFC-DEMO-1001',state:'Abierto'},
+ {id:'85321678',system:'SITECPARKING',zone:'Lote HDV',equipment:'Entrada 1',date:'09/12/2026 11:30',plate:'PBA1234',medium:'Lectura de placa · PBA1234',state:'Abierto'},
+ {id:'20261208154000765',system:'TGW',zone:'Quicentro Sur',equipment:'Entrada 2',date:'08/12/2026 15:40',plate:'PBA1234',medium:'Lectura de placa · PBA1234',state:'Cerrado'}
+);
+accounts.find(a=>a.id==='IG-2048')?.tickets.push(
+ {id:'832151',system:'SITECPARKING',zone:'Lote HDV',equipment:'Entrada 3',date:'09/12/2026 10:25',plate:'PBC5678',medium:'Tarjeta MIFARE / NFC · NFC-DEMO-2048',state:'Abierto'}
+);
+accounts.find(a=>a.id==='IG-4050')?.tickets.push(
+ {id:'20261209074500767',system:'TGW',zone:'Quicentro Sur',equipment:'Entrada 4',date:'09/12/2026 07:45',plate:'GBA2020',medium:'Lectura de placa · GBA2020',state:'Abierto'}
+);
+function supportNextTicketNumber(system){
+ let number;
+ do{const serial=String(++supportTicketSequence);number=system==='TGW'?'202612091200'+serial.padStart(5,'0'):system==='MEYPAR'?'6'+serial.padStart(7,'0'):'7'+serial.padStart(5,'0');}
+ while(supportPhysicalTickets.some(t=>t.id===number)||accounts.some(a=>a.tickets.some(t=>t.id===number)));
+ if(!(system==='TGW'?/^\d{17}$/:/^\d{6,8}$/).test(number))throw new RangeError('El número de ticket no cumple el formato del sistema.');
+ return number;
+}
+function supportVirtualRows(){
+ const account=current();
+ return account?account.tickets.filter(t=>t.state==='Abierto').map(ticket=>({account,ticket})):[];
+}
+function supportVirtualNumberRule(system){
+ return system==='TGW'?{pattern:'[0-9]{17}',max:17,hint:'TGW: exactamente 17 dígitos.',example:'20261126175500766'}:
+ system?{pattern:'[0-9]{6,8}',max:8,hint:system+': de 6 a 8 dígitos.',example:system==='MEYPAR'?'76421538':'832152'}:
+ {pattern:'([0-9]{6,8}|[0-9]{17})',max:17,hint:'TGW: 17 dígitos. MEYPAR y SITECPARKING: de 6 a 8 dígitos.',example:'Número completo de ticket'};
+}
+function applySupportVirtualFilters(){
+ const form=$('#supportVirtualFiltersForm');if(!form)return;
+ const system=form.elements.system.value,number=form.elements.number.value.trim(),field=form.elements.number,rule=supportVirtualNumberRule(system);
+ field.pattern=rule.pattern;field.maxLength=rule.max;field.placeholder=rule.example;
+ $('#supportVirtualNumberHint').textContent=rule.hint+' La búsqueda es exacta.';
+ field.setCustomValidity(number&&!new RegExp('^(?:'+rule.pattern+')$').test(number)?rule.hint+' Usa solo números e ingresa el ticket completo.':'');
+ if(!form.reportValidity())return;
+ supportVirtualFilters={zone:form.elements.zone.value,system,number};
+ renderView();$('#supportVirtualNumber')?.focus({preventScroll:true});
+}
+function supportFilteredVirtualRows(rows=supportVirtualRows()){
+ return rows.filter(({ticket:t})=>(!supportVirtualFilters.zone||t.zone===supportVirtualFilters.zone)&&(!supportVirtualFilters.system||t.system===supportVirtualFilters.system)&&(!supportVirtualFilters.number||t.id===supportVirtualFilters.number));
+}
+function supportPhysicalOwner(key){return accounts.find(a=>a.tickets.some(t=>t.physicalKey===key));}
+function supportMatchPhysical(){const q=ticketSupportQuery;return supportPhysicalTickets.filter(t=>t.zone===q.zone&&t.id===q.number.trim()&&t.state==='Abierto'&&!supportPhysicalOwner(t.key));}
+function supportNotice(){return '<div class="notice pink ticket-demo-note">'+ico('info')+'<span><strong>Demostración funcional.</strong> Los tickets y las conversiones son ejemplos. Los cambios se conservan hasta recargar esta página; no se emiten ni imprimen tickets reales.</span></div>';}
+function renderTickets(){
+ const a=current();
+ return `<div class="section-head"><div><div class="eyebrow">Soporte operativo</div><h1>Soporte tickets presentes igor</h1><p>Selecciona el tipo de conversión que necesita el cliente.</p></div><span class="badge pink">Datos de ejemplo</span></div>${supportNotice()}
+ <div class="ticket-conversion-options" role="group" aria-label="Opciones de conversión de tickets">
+ <button type="button" class="ticket-conversion-option ${ticketSupportMode==='physical'?'selected':''}" data-ticket-support-mode="physical" aria-pressed="${ticketSupportMode==='physical'}"><span class="task-icon">${ico('ticket')}</span><span><strong>Conversión de ticket físico a virtual</strong><small>Busca el ticket y asígnalo a la cuenta ${esc(a.id)}.</small></span>${ico('arrow')}</button>
+ <button type="button" class="ticket-conversion-option ${ticketSupportMode==='virtual'?'selected':''}" data-ticket-support-mode="virtual" aria-pressed="${ticketSupportMode==='virtual'}"><span class="task-icon">${ico('car')}</span><span><strong>Conversión de ticket virtual a físico</strong><small>Consulta los tickets abiertos de la cuenta seleccionada.</small></span>${ico('arrow')}</button>
+ </div>${ticketSupportMode==='physical'?renderSupportPhysical():renderSupportVirtual()}`;
+}
+function renderSupportPhysical(){
+ const q=ticketSupportQuery;
+ return `<article class="panel pad ticket-support-panel"><h2>Conversión de ticket físico a virtual</h2><p class="small muted">Escoge el parqueadero e ingresa el número. Si hay varias coincidencias, revisa el equipo, la hora de ingreso y la placa antes de seleccionar.</p>
+ <form id="supportPhysicalForm" class="ticket-support-search"><div class="field"><label for="supportParking">Escoger parqueadero</label><select id="supportParking" name="zone" required><option value="">Selecciona un parqueadero</option>${Object.entries(supportParkingSystems).map(([z,system])=>`<option value="${z}" ${q.zone===z?'selected':''}>${z} · ${system}</option>`).join('')}</select></div><div class="field"><label for="supportTicketNumber">Número de ticket</label><input id="supportTicketNumber" name="number" value="${esc(q.number)}" placeholder="Ej. 457267" inputmode="numeric" pattern="[0-9]+" maxlength="20" required></div><button type="submit" class="btn primary">${ico('search')} Buscar tickets</button></form>
+ <div class="examples"><span>Probar un ejemplo:</span><button type="button" data-ticket-support-example="airport">Aeropuerto · MEYPAR · 457267 · 2 coincidencias</button><button type="button" data-ticket-support-example="quicentro">Quicentro Sur · TGW · 20261209100500103</button><button type="button" data-ticket-support-example="hdv">Lote HDV · SITECPARKING · 832150</button></div>
+ <div id="supportPhysicalResults" aria-live="polite">${renderSupportPhysicalResults()}</div></article>`;
+}
+function renderSupportPhysicalResults(){
+ if(!ticketSupportQuery.searched)return '<div class="ticket-support-placeholder">'+ico('search')+'<p>Busca un ticket físico para ver sus coincidencias.</p></div>';
+ const rows=supportMatchPhysical();
+ if(!rows.length)return '<div class="notice warning ticket-support-results"><span>No encontramos tickets abiertos con ese número en el parqueadero seleccionado. Prueba con Aeropuerto y el número 457267.</span></div>';
+ return `<div class="result-heading"><div><h3>${rows.length} ${rows.length===1?'ticket encontrado':'tickets encontrados'}</h3><p class="small muted">${esc(ticketSupportQuery.zone)} · Número ${esc(ticketSupportQuery.number)}</p></div></div><div class="table-wrap"><table><thead><tr><th>Ticket físico</th><th>Sistema</th><th>Parqueadero / equipo</th><th>Hora de emisión (ingreso)</th><th>Placa</th><th>Estado</th><th>Acción</th></tr></thead><tbody>${rows.map(t=>{const owner=supportPhysicalOwner(t.key);return `<tr><td><strong>${esc(t.id)}</strong><small>Físico</small></td><td><span class="badge pink">${esc(t.system)}</span></td><td>${esc(t.zone)}<small>${esc(t.equipment)}</small></td><td>${esc(t.date)}</td><td><span class="plate">${esc(t.plate)}</span></td><td><span class="badge ${owner?'pink':'green'}">${owner?'Convertido a virtual':'Abierto'}</span>${owner?`<small>Cuenta ${esc(owner.id)}</small>`:''}</td><td>${owner?'<span class="small muted">Ya convertido</span>':`<button type="button" class="btn primary" data-support-convert-physical="${esc(t.key)}">Convertir a virtual</button>`}</td></tr>`;}).join('')}</tbody></table></div>`;
+}
+function renderSupportVirtual(){
+ const allRows=supportVirtualRows(),rows=supportFilteredVirtualRows(allRows),numberRule=supportVirtualNumberRule(supportVirtualFilters.system);
+ const zones=[...new Set(allRows.map(({ticket})=>ticket.zone))].sort((a,b)=>a.localeCompare(b,'es'));
+ const filterControls=`<form id="supportVirtualFiltersForm" class="filter-bar ticket-virtual-filters" aria-label="Filtrar tickets virtuales"><div class="field"><label for="supportVirtualParking">Parqueadero</label><select id="supportVirtualParking" name="zone"><option value="">Todos los parqueaderos</option>${zones.map(zone=>`<option value="${esc(zone)}" ${supportVirtualFilters.zone===zone?'selected':''}>${esc(zone)} · ${esc(supportParkingSystems[zone])}</option>`).join('')}</select></div><div class="field"><label for="supportVirtualSystem">Sistema</label><select id="supportVirtualSystem" name="system"><option value="">Todos los sistemas</option>${['TGW','MEYPAR','SITECPARKING'].map(system=>`<option value="${system}" ${supportVirtualFilters.system===system?'selected':''}>${system}</option>`).join('')}</select></div><div class="field"><label for="supportVirtualNumber">Número de ticket</label><input id="supportVirtualNumber" name="number" type="text" inputmode="numeric" autocomplete="off" value="${esc(supportVirtualFilters.number)}" pattern="${numberRule.pattern}" maxlength="${numberRule.max}" placeholder="${numberRule.example}" aria-describedby="supportVirtualNumberHint"></div><div class="ticket-filter-actions"><button type="submit" class="btn primary">Buscar tickets</button><button type="button" class="btn" data-support-clear-filters ${!supportVirtualFilters.zone&&!supportVirtualFilters.system&&!supportVirtualFilters.number?'disabled':''}>Limpiar filtros</button></div></form><p class="small muted ticket-number-help" id="supportVirtualNumberHint">${numberRule.hint} La búsqueda es exacta.</p><p class="small muted" role="status" aria-live="polite" style="margin-bottom:16px">${rows.length} de ${allRows.length} tickets abiertos · Los filtros se combinan.</p>`;
+ const emptyMessage=allRows.length?'No hay tickets que coincidan con los filtros':'No hay tickets virtuales abiertos';
+ const emptyHint=allRows.length?'Revisa el número de ticket, cambia el parqueadero o el sistema, o pulsa Limpiar filtros para ver todos los tickets de esta cuenta.':'Esta cuenta no tiene tickets pendientes de conversión. Puedes convertir un ticket físico para probar el otro flujo.';
+ return `<article class="panel pad ticket-support-panel"><div class="section-head"><div><h2>Conversión de ticket virtual a físico</h2><p>Tickets virtuales abiertos únicamente de la cuenta seleccionada: ${esc(current().name)} · ${esc(current().id)}. Los tickets cerrados no se muestran.</p><p class="small muted">Ejemplos: TGW · 20261126175500766 (17 dígitos); MEYPAR · 76421538 y SITECPARKING · 832152 (6 a 8 dígitos). El sistema se indica en cada ticket.</p></div><span class="badge green">${rows.length} ${rows.length===1?'abierto':'abiertos'}</span></div>${filterControls}${rows.length?`<div class="table-wrap"><table><thead><tr><th>Ticket / cuenta</th><th>Sistema</th><th>Parqueadero</th><th>Hora de emisión (ingreso)</th><th>Medio de ingreso</th><th>Estado</th><th>Acción</th></tr></thead><tbody>${rows.map(({account,ticket:t})=>`<tr><td><strong>${esc(t.id)}</strong><small>${esc(account.name)} · ${esc(account.id)}</small></td><td><span class="badge pink">${esc(t.system)}</span></td><td>${esc(t.zone)}<small>${esc(t.equipment)}</small></td><td>${esc(t.date)}</td><td>${esc(t.medium)}<small>Placa: ${esc(t.plate)}</small></td><td><span class="badge green">Abierto</span></td><td><button type="button" class="btn" data-support-convert-virtual="${esc(t.id)}" data-support-account="${esc(account.id)}">Convertir a físico</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="ticket-support-placeholder">'+ico('ticket')+'<h3>'+emptyMessage+'</h3><p>'+emptyHint+'</p></div>'}</article>`;
+}
+function confirmSupportPhysical(key){
+ if(!activeAllowed())return;
+ const a=current(),t=supportPhysicalTickets.find(t=>t.key===key);
+ if(!t||t.state!=='Abierto'||!supportMatchPhysical().includes(t)||supportPhysicalOwner(key))return;
+ confirmChange('Convertir ticket físico a virtual',`<p>El ticket se asociará a la cuenta que estás atendiendo.</p><div class="summary-lines"><div><span>Ticket físico</span><b>${esc(t.id)}</b></div><div><span>Sistema</span><b>${esc(t.system)}</b></div><div><span>Parqueadero / equipo</span><b>${esc(t.zone)} · ${esc(t.equipment)}</b></div><div><span>Hora de emisión (ingreso)</span><b>${esc(t.date)}</b></div><div><span>Placa</span><b>${esc(t.plate)}</b></div><div><span>Cuenta destino</span><b>${esc(a.id)} · ${esc(a.name)}</b></div></div><p class="small muted">Se simulará la conversión. El ticket permanecerá abierto.</p>`,()=>{
+  if(current()?.id!==a.id||a.state!=='Activa'||supportPhysicalOwner(key)||t.state!=='Abierto')return;
+  const virtualId=supportNextTicketNumber(t.system);
+  a.tickets.push({...t,id:virtualId,physicalId:t.id,physicalKey:t.key,medium:t.medium,state:'Abierto'});
+  audit('Conversión de ticket físico a virtual',t.key+' → '+virtualId+' · '+t.zone);
+  supportVirtualFilters={zone:'',system:'',number:''};ticketSupportMode='virtual';closeModal();refresh();showToast('Ejemplo: ticket '+t.id+' trasladado al listado de virtual a físico en '+a.id+'.');
+ },{label:'Confirmar conversión a virtual'});
+}
+function confirmSupportVirtual(accountId,ticketId){
+ if(!activeAllowed())return;
+ const row=supportVirtualRows().find(r=>r.account.id===accountId&&r.ticket.id===ticketId);if(!row)return;
+ const a=current(),owner=row.account,t=row.ticket;
+ if(owner.state!=='Activa'){modal('Cuenta de origen inactiva','<p>Este ticket pertenece a una cuenta inactiva. Puedes consultarlo, pero no convertirlo.</p><div class="form-actions">'+btn('Entendido','close','primary')+'</div>');return;}
+ confirmChange('Convertir ticket virtual a físico',`<div class="summary-lines"><div><span>Ticket virtual</span><b>${esc(t.id)}</b></div><div><span>Cuenta de origen</span><b>${esc(owner.name)} · ${esc(owner.id)}</b></div><div><span>Sistema</span><b>${esc(t.system)}</b></div><div><span>Parqueadero / equipo</span><b>${esc(t.zone)} · ${esc(t.equipment)}</b></div><div><span>Hora de emisión (ingreso)</span><b>${esc(t.date)}</b></div><div><span>Medio de ingreso</span><b>${esc(t.medium)}</b></div><div><span>Estado</span><b>Abierto</b></div></div><p class="small muted">Se retirará del listado virtual de esta cuenta y se generará una referencia física de ejemplo. No se cierra la estadía ni se realiza una impresión real.</p>`,()=>{
+  if(current()?.id!==a.id||a.state!=='Activa'||owner.state!=='Activa'||!supportVirtualRows().some(r=>r.account===owner&&r.ticket===t))return;
+  const physicalId=supportNextTicketNumber(t.system);
+  const physical={...t,id:physicalId,key:'PHY-DEMO-'+physicalId,medium:'Ticket físico · conversión desde '+t.id,state:'Abierto'};
+  const previousPhysical=supportPhysicalTickets.find(x=>x.key===t.physicalKey);
+  if(previousPhysical)previousPhysical.state='Reemplazado';
+  supportPhysicalTickets.push(physical);owner.tickets=owner.tickets.filter(x=>x!==t);
+  const detail=t.id+' → '+physicalId+' · '+owner.id+' · '+t.zone;
+  audit('Conversión de ticket virtual a físico',detail);
+  if(owner!==a)owner.audit.unshift({date:now(),action:'Conversión de ticket virtual a físico',detail,operator:loggedInAdmin.name,account:owner.id});
+  ticketSupportMode='physical';
+  ticketSupportQuery={zone:t.zone,number:physicalId,searched:true};
+  closeModal();refresh();
+  showToast('Ejemplo: ticket '+physicalId+' ('+t.system+') trasladado al listado de físico a virtual.');
+ },{label:'Confirmar conversión a físico'});
+}
+document.addEventListener('submit',e=>{
+ if(e.target.id==='supportVirtualFiltersForm'){e.preventDefault();applySupportVirtualFilters();return;}
+ if(e.target.id!=='supportPhysicalForm')return;
+ e.preventDefault();const form=e.target;if(!form.reportValidity())return;
+ ticketSupportQuery={zone:form.elements.zone.value,number:form.elements.number.value.trim(),searched:true};
+ $('#supportPhysicalResults').innerHTML=renderSupportPhysicalResults();
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='supportVirtualParking'||e.target.id==='supportVirtualSystem'){
+  applySupportVirtualFilters();return;
+ }
+ if(e.target.id!=='supportParking')return;
+ ticketSupportQuery.zone=e.target.value;ticketSupportQuery.searched=false;
+ $('#supportPhysicalResults').innerHTML=renderSupportPhysicalResults();
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='supportVirtualNumber'){
+  e.target.setCustomValidity('');
+  const clear=$('[data-support-clear-filters]');if(clear)clear.disabled=false;
+  return;
+ }
+ if(e.target.id!=='supportTicketNumber')return;
+ ticketSupportQuery.number=e.target.value;ticketSupportQuery.searched=false;
+ $('#supportPhysicalResults').innerHTML=renderSupportPhysicalResults();
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.hasAttribute('data-support-clear-filters')){supportVirtualFilters={zone:'',system:'',number:''};renderView();$('#supportVirtualParking')?.focus({preventScroll:true});return;}
+ if(b.dataset.ticketSupportMode){ticketSupportMode=b.dataset.ticketSupportMode;renderView();return;}
+ if(b.dataset.ticketSupportExample){const examples={airport:['Aeropuerto','457267'],quicentro:['Quicentro Sur','20261209100500103'],hdv:['Lote HDV','832150']},example=examples[b.dataset.ticketSupportExample];if(!example)return;ticketSupportQuery={zone:example[0],number:example[1],searched:true};renderView();return;}
+ if(b.dataset.supportConvertPhysical)confirmSupportPhysical(b.dataset.supportConvertPhysical);
+ if(b.dataset.supportConvertVirtual)confirmSupportVirtual(b.dataset.supportAccount,b.dataset.supportConvertVirtual);
+});
+
+
+
+
+
+
 let accessMediaFilter={type:'',id:''};
 function filterAccessMedia(media,type,id){
  const key=searchCodeKey(id);
@@ -1783,9 +1962,6 @@ renderGroupedSearchEmail=renderEmailGroups;})();
 <script>
 
 </script>
-<!--
-(()=>{const disableTickets=()=>{document.querySelectorAll('.task[data-action="go-tickets"]').forEach(card=>{card.disabled=true;card.setAttribute('aria-disabled','true');card.removeAttribute('data-action');const title=card.querySelector('b'),desc=card.querySelector('small');if(title)title.textContent='Tickets en curso';if(desc)desc.textContent='Pendiente por implementar';if(!card.querySelector('.task-pending-badge'))card.querySelector('.task-top')?.insertAdjacentHTML('beforeend','<span class="badge amber task-pending-badge">Pendiente</span>');});const body=document.querySelector('#workspaceBody');if(body?.querySelector('h1')?.textContent.trim()==='Tickets en curso'){body.innerHTML='<article class="panel module-pending"><span class="badge amber">Pendiente</span><h1 style="margin-top:14px">Tickets en curso</h1><p class="muted">Este módulo está pendiente por implementar.</p></article>';}};new MutationObserver(disableTickets).observe(document.body,{childList:true,subtree:true});disableTickets();})();
--->
 <style>
 .admin-card-list{display:grid;gap:16px}.admin-card{background:#fffaf2;border-radius:16px}.admin-card-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}.admin-card-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.admin-card-actions select{min-width:190px;border:1px solid var(--border);border-radius:9px;padding:9px 34px 9px 11px;background:#fff}.admin-permissions{margin-top:18px;border-top:1px solid var(--border);padding-top:14px}.admin-permissions summary{cursor:pointer;font-weight:700;list-style:none}.admin-permissions summary::-webkit-details-marker{display:none}.admin-permissions summary:before{content:'+';display:inline-block;width:22px;font-size:20px}.admin-permissions[open] summary:before{content:'×'}.admin-permissions .permission-list{margin-bottom:0}@media(max-width:640px){.admin-card-head{display:block}.admin-card-actions{margin-top:14px;justify-content:flex-start}.admin-card-actions select{width:100%}}
 </style>
