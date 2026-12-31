@@ -289,6 +289,8 @@
    <button type="button" class="module-card" id="openAccounts"><span class="module-card-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0M2 21a8 8 0 0 1 16 0M17 3a5 5 0 0 1 0 10m2 3a7 7 0 0 1 4 5"/></svg></span><span class="module-card-title">Gestión de cuentas</span><span class="module-card-description">Administra billeteras, consumos, tickets físicos y medios de acceso.</span></button>
    <button type="button" class="module-card" id="openPromoCodes"><span class="module-card-icon" data-icon="ticket"></span><span class="module-card-title">Gesti&oacute;n de C&oacute;digos Promocionales</span><span class="module-card-description">Genera c&oacute;digos y configura sus fechas de validez.</span></button>
    <button type="button" class="module-card" id="openBenefits"><span class="module-card-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8H8a3 3 0 1 1 3-3l1 3zm0 0h4a3 3 0 1 0-3-3l-1 3z"/></svg></span><span class="module-card-title">Gestión de beneficios app</span><span class="module-card-description">Prepara la imagen, descripción y enlace de los beneficios para la app.</span></button>
+   <button type="button" class="module-card" id="openPtpReversals"><span class="module-card-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h12a5 5 0 0 1 0 10h-5M4 7l4-4M4 7l4 4M4 17h3"/></svg></span><span class="module-card-title">Reversos PTP</span><span class="module-card-description">Consulta transacciones y revisa el reembolso de su valor completo.</span></button>
+   <button type="button" class="module-card" id="openCommercialPopups"><span class="module-card-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 8h18M16 13l3 4M19 13l-3 4M6 12h6M6 16h5"/></svg></span><span class="module-card-title">Pop-ups comerciales</span><span class="module-card-description">Carga imágenes para Comercial, configura su vigencia y previsualiza los anuncios.</span></button>
    <button type="button" class="module-card" disabled><span class="module-card-icon" data-icon="card"></span><span class="module-pending">Pendiente</span><span class="module-card-title">Pago de servicios</span><span class="module-card-description">M&oacute;dulo de cobros y transacciones directas en caja.</span></button>
    <button type="button" class="module-card" disabled><span class="module-card-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 15v-4a9 9 0 0 1 18 0v8a3 3 0 0 1-3 3h-5M3 12h4v7H3v-7zm14 0h4v7h-4v-7z"/></svg></span><span class="module-pending">Pendiente</span><span class="module-card-title">Contacto</span><span class="module-card-description">Centro de soporte, mensajería y ayuda directa a usuarios.</span></button>
   </div>
@@ -2349,11 +2351,10 @@ renderGroupedSearchEmail=renderEmailGroups;})();
 </style>
 <main class="promo-screen" id="advertisingScreen" aria-labelledby="advertisingTitle" hidden>
  <div class="promo-inner">
-  <div class="promo-top"><div><p class="ad-kicker">IGOR ADMIN · APP</p><h1 id="advertisingTitle" tabindex="-1">Gestión de publicidad</h1><p>Configura por separado el carril de la app y los pop-ups de Inicio.</p></div><button type="button" class="btn text" id="advertisingBack">Volver al inicio</button></div>
+  <div class="promo-top"><div><p class="ad-kicker">IGOR ADMIN · APP</p><h1 id="advertisingTitle" tabindex="-1">Gestión de publicidad</h1><p id="advertisingDescription">Administra las imágenes del carril de publicidad de la app.</p></div><button type="button" class="btn text" id="advertisingBack">Volver al inicio</button></div>
   <section id="adHub" aria-label="Opciones de publicidad">
  <div class="pub-hub-grid">
   <button type="button" class="module-card pub-hub-card" id="adHubLane"><span class="pub-hub-icon" aria-hidden="true">▤</span><span class="module-card-title">Publicidad app carril</span><span class="module-card-description">Administra las imágenes del carril, su vigencia y el orden en que aparecen.</span><span class="pub-hub-link">Abrir carril →</span></button>
-  <button type="button" class="module-card pub-hub-card" id="adHubPopup"><span class="pub-hub-icon" aria-hidden="true">▣</span><span class="module-card-title">Configuración POP UP</span><span class="module-card-description">Configura anuncios aleatorios que aparecen al volver a Inicio desde los módulos que elijas.</span><span class="pub-hub-link">Configurar pop-ups →</span></button>
  </div>
 </section>
 <section id="popupModule" hidden aria-labelledby="popupTitle">
@@ -2391,7 +2392,7 @@ renderGroupedSearchEmail=renderEmailGroups;})();
  <p class="ad-demo-footer">Mockup interactivo: los cambios se conservan hasta recargar. No se publican en la app.</p>
 </section>
   <section id="adListView" aria-label="Publicidad app carril" hidden>
-   <div class="ad-inline" style="justify-content:flex-end;margin-bottom:8px"><button type="button" class="btn text" id="adLaneBackHub">Volver a Publicidad</button></div>
+   
    <div class="ad-inline" style="justify-content:space-between;align-items:flex-start"><div><h2 style="font-size:23px;margin:0">Publicidad app carril</h2><p class="muted small" style="margin:5px 0 0">Puedes mantener varias publicidades activas al mismo tiempo.</p></div><div class="ad-head-actions"><button type="button" class="btn" id="adShowApp">Vista previa en la app</button><button type="button" class="btn primary" id="adCreate">＋ Crear publicidad</button></div></div>
    <div class="ad-summary" id="adSummary"></div>
    <div class="ad-toolbar"><div class="ad-search"><label for="adSearch">Buscar publicidad</label><input id="adSearch" type="search" placeholder="Buscar por descripción…"></div><div class="ad-filter"><label for="adFilter">Estado</label><select id="adFilter"><option value="all">Todos los estados</option><option value="active">Activo</option><option value="inactive">Inactivo</option><option value="live">Visible hoy</option><option value="future">Programado</option><option value="expired">Vencido</option></select></div><button type="button" class="btn text" id="adClearFilters">Limpiar filtros</button></div>
@@ -2543,7 +2544,7 @@ renderGroupedSearchEmail=renderEmailGroups;})();
  }
  function resetPopupDraft(){popupToken++;popupReading=false;popupDirty=false;popupEdit=null;popupImage=null;$('#popupForm').hidden=true;$('#popupList').hidden=false;}
  function showAdHub(){
-  resetPopupDraft();$('#adListView').hidden=true;$('#adEditorView').hidden=true;$('#popupModule').hidden=true;$('#adHub').hidden=false;
+  resetPopupDraft();$('#adHub').hidden=true;$('#popupModule').hidden=true;showList();
   $('#advertisingTitle').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});
  }
  function showPopups(){
@@ -2645,7 +2646,7 @@ renderGroupedSearchEmail=renderEmailGroups;})();
    renderPopupSimulator();$('[data-popup-route="'+next+'"]')?.focus();
   });
  }
- $('#adHubPopup').onclick=showPopups;
+ 
  $('#adHubLane').onclick=()=>{$('#adHub').hidden=true;$('#popupModule').hidden=true;showList();};
  $('#popupBackHub').onclick=()=>leavePopupDraft(showAdHub);
  $('#popupCreate').onclick=()=>openPopupEditor();
@@ -2670,16 +2671,324 @@ renderGroupedSearchEmail=renderEmailGroups;})();
   if(button.dataset.popupAct==='delete')popupConfirm('¿Eliminar este pop-up?','<p>Se quitará <strong>'+esc(p.title)+'</strong> del listado y dejará de aparecer en el simulador.</p>','Eliminar pop-up',()=>{popups=popups.filter(x=>x.id!==p.id);renderPopups();$('#popupCreate').focus();toast('Pop-up eliminado del mockup.');},true);
  };
 
- $('#adLaneBackHub').onclick=showAdHub;
- const moduleButton=document.createElement('button');moduleButton.type='button';moduleButton.className='module-card';moduleButton.id='openAdvertising';moduleButton.innerHTML='<span class="module-card-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 10h10M7 14h6"/></svg></span><span class="module-card-title">Gestión de publicidad</span><span class="module-card-description">Administra la publicidad app carril y configura pop-ups para el regreso a Inicio.</span>';$('#openBenefits').after(moduleButton);
- const originalShowModule=showModule;showModule=function(accountsOpen){originalShowModule(accountsOpen);const active=demoSignedIn&&location.hash==='#publicidad';$('#advertisingScreen').hidden=!active;if(active){$('#moduleHome').hidden=true;$('#supportApp').hidden=true;$('#promoScreen').hidden=true;$('#benefitsScreen').hidden=true;document.title='IGOR · Gestión de publicidad'}else if($('#adDialog').open)closeDialog()};
+ 
+ const moduleButton=document.createElement('button');moduleButton.type='button';moduleButton.className='module-card';moduleButton.id='openAdvertising';moduleButton.innerHTML='<span class="module-card-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM7 10h10M7 14h6"/></svg></span><span class="module-card-title">Gestión de publicidad</span><span class="module-card-description">Administra las imágenes, la vigencia y el orden de la publicidad del carril de la app.</span>';$('#openBenefits').after(moduleButton);
+ const originalShowModule=showModule;showModule=function(accountsOpen){const entering=$('#advertisingScreen').hidden;originalShowModule(accountsOpen);const direct=location.hash==='#popups-comerciales',active=demoSignedIn&&(location.hash==='#publicidad'||direct);$('#advertisingScreen').hidden=!active;$('#advertisingScreen').classList.toggle('commercial-popups',active&&direct);if(active){$('#moduleHome').hidden=true;$('#supportApp').hidden=true;$('#promoScreen').hidden=true;$('#benefitsScreen').hidden=true;$('#advertisingTitle').textContent=direct?'Pop-ups comerciales':'Gestión de publicidad';$('#advertisingDescription').textContent=direct?'Carga imágenes para Comercial y configura cuándo aparecen en la app.':'Administra las imágenes del carril de publicidad de la app.';$('#popupBackHub').hidden=direct;document.title=direct?'IGOR · Pop-ups comerciales':'IGOR · Gestión de publicidad';if(entering){if(direct)showPopups();else showAdHub();}}else if($('#adDialog').open)closeDialog()};
  moduleButton.onclick=()=>{if(!demoSignedIn)return;location.hash='publicidad';showModule(false);showAdHub()};
- $('#advertisingBack').onclick=()=>leavePopupDraft(()=>confirmDiscard(()=>{showList();showAdHub();location.hash='inicio';showModule(false);moduleButton.focus({preventScroll:true})}));
- window.addEventListener('hashchange',()=>{if(location.hash!=='#publicidad'){const targetHash=location.hash;if(!$('#popupModule').hidden&&!$('#popupForm').hidden&&(popupDirty||popupReading)){history.replaceState(null,'',location.pathname+location.search+'#publicidad');showModule(false);if(!$('#adDialog').open)leavePopupDraft(()=>{showAdHub();location.hash=targetHash||'inicio';showModule(location.hash==='#cuentas')});return}if(!$('#adEditorView').hidden&&(dirty||imageLoading)){history.replaceState(null,'',location.pathname+location.search+'#publicidad');showModule(false);confirmDiscard(()=>{showList();location.hash=targetHash||'inicio';showModule(location.hash==='#cuentas')});return}if($('#adDialog').open)closeDialog();if(!$('#adEditorView').hidden){imageToken++;imageLoading=false;dirty=false;$('#adEditorView').hidden=true;$('#adListView').hidden=false}}});
+ $('#openCommercialPopups').onclick=()=>{if(!demoSignedIn)return;location.hash='popups-comerciales';showModule(false);showPopups();};
+ $('#advertisingBack').onclick=()=>{const commercial=location.hash==='#popups-comerciales';leavePopupDraft(()=>confirmDiscard(()=>{showList();showAdHub();location.hash='inicio';showModule(false);(commercial?$('#openCommercialPopups'):moduleButton).focus({preventScroll:true})}));};
+ window.addEventListener('hashchange',()=>{if(!['#publicidad','#popups-comerciales'].includes(location.hash)){const sourceHash=$('#advertisingTitle').textContent==='Pop-ups comerciales'?'#popups-comerciales':'#publicidad',targetHash=location.hash;if(!$('#popupModule').hidden&&!$('#popupForm').hidden&&(popupDirty||popupReading)){history.replaceState(null,'',location.pathname+location.search+sourceHash);showModule(false);if(!$('#adDialog').open)leavePopupDraft(()=>{showAdHub();location.hash=targetHash||'inicio';showModule(location.hash==='#cuentas')});return}if(!$('#adEditorView').hidden&&(dirty||imageLoading)){history.replaceState(null,'',location.pathname+location.search+sourceHash);showModule(false);confirmDiscard(()=>{showList();location.hash=targetHash||'inicio';showModule(location.hash==='#cuentas')});return}if($('#adDialog').open)closeDialog();if(!$('#adEditorView').hidden){imageToken++;imageLoading=false;dirty=false;$('#adEditorView').hidden=true;$('#adListView').hidden=false}}});
  // Start every opening at the simulated login; modules require the demo sign-in flow.
  demoSignedIn=false;history.replaceState(null,'',location.pathname+location.search+'#login');renderList();showModule(false);$('#loginUser').focus({preventScroll:true});
 })();
 </script>
 
+<style>
+#ptpScreen .ptp-filter{display:grid;grid-template-columns:180px minmax(180px,1fr) 180px auto;gap:16px;align-items:end;margin:24px 0}#ptpScreen .field{min-width:0}#ptpScreen .ptp-table{overflow:auto;margin-top:16px}#ptpScreen table{width:100%;border-collapse:collapse;min-width:820px}#ptpScreen th,#ptpScreen td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--border);vertical-align:top}#ptpScreen th{font-size:13px;background:var(--bg)}#ptpScreen td{font-size:14px}#ptpScreen td small{display:block;color:var(--muted)}#ptpScreen .ptp-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}#ptpScreen .ptp-details div{padding:14px;border:1px solid var(--border);border-radius:12px}#ptpScreen .ptp-details dt{font-size:13px;color:var(--muted)}#ptpScreen .ptp-details dd{margin:4px 0 0;font-weight:650;overflow-wrap:anywhere}#ptpScreen .ptp-total{padding:18px;background:#fce8f1;border-radius:14px;display:flex;justify-content:space-between;gap:14px;margin:20px 0;font-size:20px;font-weight:700}#ptpScreen .ptp-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}#ptpScreen .ptp-empty{padding:36px 16px;text-align:center;color:var(--muted)}#ptpScreen .ptp-success{border:1px solid #badfca;background:#eef9f2;padding:20px;border-radius:16px;margin-bottom:20px}#ptpScreen .ptp-check{display:flex;align-items:flex-start;gap:10px;margin-top:18px}#ptpScreen .ptp-check input{margin-top:5px;flex:none}#ptpScreen .ptp-reason{max-width:100%;width:100%;resize:vertical}#ptpScreen .ptp-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}#ptpScreen .ptp-note{font-size:14px;color:var(--muted);margin-top:8px}@media(max-width:1000px){#ptpScreen .ptp-filter{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){#ptpScreen .ptp-filter,#ptpScreen .ptp-details{grid-template-columns:minmax(0,1fr)}#ptpScreen .ptp-total{font-size:17px}#ptpScreen .ptp-filter .btn{width:100%}}
+#ptpScreen .ptp-id-link{font:inherit;color:#98441e;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;text-align:left;font-weight:650;cursor:pointer}
+#ptpScreen .ptp-detail-actions{display:flex;gap:10px;flex-wrap:wrap}
+#ptpScreen .ptp-detail-summary{display:flex;align-items:center;flex-wrap:wrap;gap:18px;padding:20px;margin:22px 0;background:linear-gradient(110deg,#fff0e4,#fff8f0);border:1px solid #efd3bc;border-radius:16px}
+#ptpScreen .ptp-detail-summary>div{margin-right:auto;display:grid;gap:5px}
+#ptpScreen .ptp-detail-summary strong{font-size:25px;color:#84411e}
+#ptpScreen .ptp-detail-summary strong small{font-size:14px;font-weight:500}
+#ptpScreen .ptp-detail-summary>div>span{font-size:13px;color:#81543a}
+#ptpScreen .ptp-api-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+#ptpScreen .ptp-api-section{min-width:0;border:1px solid #eeded0;border-radius:16px;padding:20px;background:#fff}
+#ptpScreen .ptp-api-section h3{margin:0 0 12px;color:#704127;font-size:16px}
+#ptpScreen .ptp-api-object{margin:0;min-width:0}
+#ptpScreen .ptp-api-object>div{display:grid;grid-template-columns:minmax(110px,.85fr) minmax(0,1.15fr);gap:14px;border-top:1px solid #f0e8e1;padding:13px 0;font-size:13px;line-height:1.6}
+#ptpScreen .ptp-api-object dt{color:#6a7181}
+#ptpScreen .ptp-api-object dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap;color:#20384e}
+#ptpScreen .ptp-api-array{margin:0;padding-left:18px}
+#ptpScreen .ptp-api-object .ptp-api-object>div{grid-template-columns:1fr;gap:4px}
+#ptpScreen .ptp-list-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:800px){#ptpScreen .ptp-api-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#ptpScreen .ptp-api-object>div{grid-template-columns:minmax(0,1fr);gap:4px}#ptpScreen .ptp-detail-actions{width:100%}#ptpScreen .ptp-detail-actions .btn{flex:1}}
+
+#ptpScreen .ptp-date-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;grid-column:1/-1}#ptpScreen .ptp-date-range .ptp-note{grid-column:1/-1;margin:0}#ptpScreen .ptp-history-filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;background:#fff8f2;border:1px solid #f1dfd1;border-radius:16px;padding:18px;margin:24px 0 12px}#ptpScreen .ptp-history-filter-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:12px}#ptpScreen .ptp-history-filter input,#ptpScreen .ptp-history-filter select{min-height:48px;background:#fff}@media(max-width:1000px){#ptpScreen .ptp-history-filter{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){#ptpScreen .ptp-date-range,#ptpScreen .ptp-history-filter{grid-template-columns:minmax(0,1fr)}#ptpScreen .ptp-history-filter-actions{flex-wrap:wrap}#ptpScreen .ptp-history-filter-actions .btn{flex:1}}
+#ptpScreen .ptp-invoice-list{list-style:none;margin:0;padding:0;min-width:175px}#ptpScreen .ptp-invoice-list li{display:grid;gap:3px;padding:8px 0;border-bottom:1px solid #f0e5dc}#ptpScreen .ptp-invoice-list li:last-child{border-bottom:0}#ptpScreen .ptp-invoice-list strong{font-size:12px;color:#8b4a29}#ptpScreen .ptp-invoice-list span{font-size:13px;overflow-wrap:anywhere}#ptpScreen .ptp-billing-detail{margin:18px 0}#ptpScreen .ptp-billing-detail .ptp-invoice-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}@media(max-width:600px){#ptpScreen .ptp-billing-detail .ptp-invoice-list{grid-template-columns:1fr}}
+#ptpScreen .ptp-history-filter.ptp-invoices-filter{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:720px){#ptpScreen .ptp-history-filter.ptp-invoices-filter{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="promo-screen" id="ptpScreen" aria-labelledby="ptpTitle" hidden>
+ <div class="promo-inner">
+  <div class="promo-top"><div><p>IGOR ADMIN · PAGOS</p><h1 id="ptpTitle" tabindex="-1">Reversos PTP</h1><p>Consulta una transacción y revisa el reembolso de su valor completo.</p></div><button type="button" class="btn text" id="ptpBack">Volver al inicio</button></div>
+  <div class="notice pink"><span>Demostración con datos de ejemplo. La conexión con la API PTP está pendiente; ningún reembolso se envía ni mueve dinero real.</span></div>
+  <div class="ptp-tabs" role="group" aria-label="Opciones de reversos"><button type="button" class="btn primary" id="ptpSearchTab" aria-pressed="true">Buscar transacción</button><button type="button" class="btn" id="ptpHistoryTab" aria-pressed="false">Historial de reversos</button><button type="button" class="btn" id="ptpInvoicesTab" aria-pressed="false">Facturas próximas a anular</button></div>
+  <section id="ptpSearchView" class="promo-form" aria-labelledby="ptpSearchTitle">
+   <h2 id="ptpSearchTitle">Recargas PTP</h2><p class="small muted">Elige el campo de búsqueda y combínalo con el estado de la transacción.</p>
+   <form id="ptpSearchForm" class="ptp-filter"><div class="field"><label for="ptpSearchField">Buscar por</label><select id="ptpSearchField"><option value="accountId">ID de cuenta</option><option value="id">ID de transacción PTP</option><option value="reference">Referencia IGOR / PTP</option><option value="account">Nombre de la cuenta</option></select></div><div class="field"><label for="ptpQuery" id="ptpQueryLabel">ID de cuenta</label><input id="ptpQuery" type="search" placeholder="Ej. IG-1001" maxlength="100" aria-describedby="ptpSearchHelp"></div><div class="field"><label for="ptpStatus">Estado de la transacción</label><select id="ptpStatus"><option value="">Todos</option><option>Aprobada</option><option>Reembolsada</option><option>Rechazada</option></select></div><button type="submit" class="btn primary">Buscar transacciones</button><div class="ptp-date-range"><div class="field"><label for="ptpDateFrom">Fecha desde</label><input id="ptpDateFrom" type="date"></div><div class="field"><label for="ptpDateTo">Fecha hasta</label><input id="ptpDateTo" type="date"></div><p class="ptp-note">Fecha de la recarga en Ecuador. Se incluyen ambos días del rango.</p></div></form><p id="ptpDateError" class="error" role="alert" hidden></p>
+   <p class="small muted" id="ptpSearchHelp">Ingresa el ID completo de la cuenta. Ejemplo: IG-1001. Sin filtros se muestran las 10 recargas más recientes.</p><div class="ptp-list-tools"><p id="ptpResultCount" class="ptp-note" role="status" aria-live="polite"></p><button class="btn text" id="ptpClearFilters" type="button">Limpiar filtros</button></div>
+   <div id="ptpResults" class="ptp-table"></div>
+  </section>
+  <section id="ptpReviewView" class="promo-form" aria-labelledby="ptpReviewTitle" hidden></section>
+  <section id="ptpHistoryView" class="promo-form" aria-labelledby="ptpHistoryTitle" hidden>
+   <div class="ptp-heading"><div><h2 id="ptpHistoryTitle" tabindex="-1">Historial de reversos PTP</h2><p class="small muted">Solo reversos completados. Datos de ejemplo y operaciones realizadas en esta sesión.</p></div><button type="button" class="btn" id="ptpHistoryDownload">Descargar listado CSV</button></div>
+   <form id="ptpHistoryFilters" class="ptp-history-filter">
+    <div class="field"><label for="ptpHistoryAccount">ID de cuenta</label><input id="ptpHistoryAccount" type="search" placeholder="Ej. IG-1001" maxlength="100"></div>
+    <div class="field"><label for="ptpHistoryFrom">Fecha desde</label><input id="ptpHistoryFrom" type="date"></div>
+    <div class="field"><label for="ptpHistoryTo">Fecha hasta</label><input id="ptpHistoryTo" type="date"></div>
+    <div class="ptp-history-filter-actions"><button type="button" class="btn" id="ptpHistoryClear">Limpiar filtros</button><button type="submit" class="btn primary">Aplicar filtros</button></div>
+   </form>
+   <p id="ptpHistoryError" class="error" role="alert" hidden></p><p class="ptp-note">El rango incluye ambos días y usa la fecha del reverso en Ecuador. La descarga contiene los resultados de los filtros actuales.</p>
+   <p id="ptpHistoryCount" class="ptp-note" role="status" aria-live="polite"></p><div id="ptpHistory" class="ptp-table"></div>
+  </section>
+  <section id="ptpInvoicesView" class="promo-form" aria-labelledby="ptpInvoicesTitle" hidden>
+   <h2 id="ptpInvoicesTitle" tabindex="-1">Facturas próximas a anular en el SRI</h2>
+   <p class="small muted">Control interno de las facturas de recarga y servicio vinculadas a reversos completados. La anulación se gestiona mediante un proceso interno independiente.</p>
+   <form id="ptpInvoiceFilters" class="ptp-history-filter ptp-invoices-filter"><div class="field"><label for="ptpInvoicesFrom">Fecha desde</label><input id="ptpInvoicesFrom" type="date"></div><div class="field"><label for="ptpInvoicesTo">Fecha hasta</label><input id="ptpInvoicesTo" type="date"></div><div class="ptp-history-filter-actions"><button type="button" class="btn" id="ptpInvoicesClear">Limpiar filtros</button><button type="submit" class="btn primary">Aplicar filtros</button></div></form><p id="ptpInvoicesError" class="error" role="alert" hidden></p><p class="ptp-note">Rango por fecha del reverso en Ecuador; se incluyen ambos días.</p><p id="ptpInvoicesCount" class="ptp-note" role="status" aria-live="polite"></p><div id="ptpInvoicesTable" class="ptp-table"></div>
+  </section>
+
+  <p class="promo-demo-note">Solo reembolsos completos. Los datos de ejemplo se restablecen al recargar el mockup.</p>
+ </div>
+</main>
+<script>
+// PTP demonstration adapter. Replace the adapter only after confirming the real API contract.
+function ptpDateKey(timestamp){
+ const date=new Date(timestamp);if(!Number.isFinite(date.getTime()))return '';
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);
+ const get=type=>parts.find(part=>part.type===type).value;return get('year')+'-'+get('month')+'-'+get('day');
+}
+function ptpValidateDateRange(from,to){
+ const valid=value=>!value||(/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+'T00:00:00Z'))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value);
+ if(!valid(from)||!valid(to))return 'Ingresa fechas válidas.';
+ return from&&to&&from>to?'La fecha desde no puede ser posterior a la fecha hasta.':'';
+}
+function ptpInDateRange(timestamp,from,to){if(!from&&!to)return true;const day=ptpDateKey(timestamp);return !!day&&(!from||day>=from)&&(!to||day<=to);}
+function ptpBuildReversalCsv(records){
+ const cell=value=>{let text=String(value??'');if(/^[\s]*[=+\-@]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';};
+ const rows=[['Reverso','Referencia IGOR / PTP','ID transacción PTP','ID cuenta','Nombre de cuenta','Parqueadero','Fecha del reverso (Ecuador)','Valor completo','Moneda','Estado','Motivo','Operador','Débito IGOR','Facturas asociadas'],...records.map(r=>[r.id,r.reference,r.transactionId,r.accountId,r.account,r.parking,r.date,(r.amount/100).toFixed(2).replace('.',','),r.currency,r.status,r.reason,r.actor,r.debitId,(r.invoices||[]).map(invoice=>invoice.type+': '+invoice.number+' ('+(invoice.amount/100).toFixed(2)+' USD)').join(' | ')])];
+ return '\uFEFF'+rows.map(row=>row.map(cell).join(';')).join('\r\n');
+}
+
+function ptpQueueInvoicesForCancellation(reversal,invoices,queue){
+ if(reversal.status!=='Reembolsada'||!Array.isArray(invoices))return 0;
+ let added=0;
+ for(const invoice of invoices){
+  if(!invoice?.number)continue;
+  const invoiceKey=String(invoice.id||reversal.debitId+'|'+invoice.number);
+  if(queue.some(item=>item.invoiceKey===invoiceKey))continue;
+  queue.push({id:'PEND-SRI-'+invoiceKey,invoiceKey,invoiceId:invoice.id,number:invoice.number,type:invoice.type,amount:invoice.amount,currency:invoice.currency||'USD',debitId:reversal.debitId,reversalId:reversal.id,transactionId:reversal.transactionId,reference:reversal.reference,accountId:reversal.accountId,account:reversal.account,date:reversal.date,createdAt:reversal.createdAt,status:'Pendiente de anulación en SRI'});added++;
+ }
+ return added;
+}
+
+function ptpEligible(transaction){return !!transaction&&transaction.canReverse===true&&transaction.status==='Aprobada'&&Number.isSafeInteger(transaction.amount)&&transaction.amount>0;}
+function ptpRefundTotal(transaction,reason,history,actor,invoiceQueue=[]){
+ if(!ptpEligible(transaction)||history.some(item=>item.transactionId===transaction.id))throw new Error('La transacción no está disponible para un nuevo reembolso.');
+ const note=String(reason||'').trim();if(note.length<5||note.length>300)throw new Error('Escribe un motivo de entre 5 y 300 caracteres.');
+ const invoices=Array.isArray(transaction.invoices)?transaction.invoices.map(invoice=>({...invoice})):[];
+ const timestamp=new Date();const record={id:'REV-DEMO-'+String(history.length+1).padStart(4,'0'),transactionId:transaction.id,reference:transaction.reference,account:transaction.account,accountId:transaction.accountId,parking:transaction.parking,amount:transaction.amount,currency:'USD',debitId:transaction.debitId,invoices,reason:note,actor,date:timestamp.toLocaleString('es-EC',{timeZone:'America/Guayaquil'}),createdAt:timestamp.toISOString(),status:'Reembolsada'};
+ transaction.status='Reembolsada';transaction.canReverse=false;if(transaction.apiData?.operation)transaction.apiData.operation.response='Reembolsada';if(transaction.apiData?.reversal){transaction.apiData.reversal.canReverse=false;transaction.apiData.reversal.reason='Reembolso registrado en la demostración';}history.unshift(record);ptpQueueInvoicesForCancellation(record,invoices,invoiceQueue);return record;
+}
+(()=>{
+ const q=s=>document.querySelector(s),safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const cash=cents=>'$ '+(cents/100).toLocaleString('es-EC',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const searchFields={accountId:{label:'ID de cuenta',example:'IG-1001',help:'Ingresa el ID completo de la cuenta.'},id:{label:'ID de transacción PTP',example:'PTP-20261224-1001',help:'Ingresa el ID completo de la transacción PTP.'},reference:{label:'Referencia IGOR / PTP',example:'Igor-23912-00085714',help:'Ingresa la referencia IGOR completa asociada a PTP.'},account:{label:'Nombre de la cuenta',example:'Stalin',help:'Puedes ingresar el nombre completo o una parte.'}};
+ const searchKey=()=>Object.hasOwn(searchFields,q('#ptpSearchField').value)?q('#ptpSearchField').value:'accountId';
+ function syncSearchField(){const field=searchFields[searchKey()];q('#ptpQueryLabel').textContent=field.label;q('#ptpQuery').placeholder='Ej. '+field.example;q('#ptpSearchHelp').textContent=field.help+' Ejemplo: '+field.example+'. Sin filtros se muestran las 10 recargas más recientes.';q('#ptpQuery').value='';renderResults();}
+ const transactions=[
+  {id:'PTP-20261224-1001',reference:'PAGO-1001',account:'Stalin · Personal',accountId:'IG-1001',parking:'Quicentro Sur',date:'24/12/2026 10:15',method:'Visa · **** 4242',amount:1000,status:'Aprobada',canReverse:true},
+  {id:'PTP-20261224-1002',reference:'PAGO-1002',account:'Daysi · Personal',accountId:'IG-1002',parking:'Aeropuerto',date:'24/12/2026 11:30',method:'Mastercard · **** 5555',amount:2500,status:'Aprobada',canReverse:false},
+  {id:'PTP-20261224-1003',reference:'PAGO-1003',account:'Stalin · Cuenta familiar',accountId:'IG-2048',parking:'Lote HDV',date:'24/12/2026 12:40',method:'Visa · **** 1881',amount:850,status:'Rechazada',canReverse:false},
+  {id:'PTP-20261224-1004',reference:'PAGO-1004',account:'Cliente de ejemplo',accountId:'IG-3001',parking:'Quicentro Sur',date:'24/12/2026 09:00',method:'Mastercard · **** 4444',amount:1500,status:'Reembolsada',canReverse:false}
+ ];
+ // More than ten records allow testing the default latest-ten list.
+ transactions.push(
+  {id:'PTP-20261231-1005',reference:'Igor-DEMO-00085705',account:'Cuenta de ejemplo 5',accountId:'IG-1005',parking:'Lote HDV',date:'30/12/2026 15:10',method:'Visa · **** 1122',amount:2200,status:'Aprobada',canReverse:true},
+  {id:'PTP-20261231-1006',reference:'Igor-DEMO-00085706',account:'Cuenta de ejemplo 6',accountId:'IG-1006',parking:'Aeropuerto',date:'30/12/2026 16:20',method:'Mastercard · **** 3344',amount:3300,status:'Aprobada',canReverse:false},
+  {id:'PTP-20261231-1007',reference:'Igor-DEMO-00085707',account:'Cuenta de ejemplo 7',accountId:'IG-1007',parking:'Quicentro Sur',date:'30/12/2026 17:30',method:'Visa · **** 5566',amount:1100,status:'Rechazada',canReverse:false},
+  {id:'PTP-20261231-1008',reference:'Igor-DEMO-00085708',account:'Cuenta de ejemplo 8',accountId:'IG-1008',parking:'Lote HDV',date:'31/12/2026 08:00',method:'Mastercard · **** 7788',amount:2750,status:'Aprobada',canReverse:true},
+  {id:'PTP-20261231-1009',reference:'Igor-DEMO-00085709',account:'Cuenta de ejemplo 9',accountId:'IG-1009',parking:'Aeropuerto',date:'31/12/2026 08:15',method:'Visa · **** 9900',amount:4400,status:'Reembolsada',canReverse:false},
+  {id:'PTP-20261231-1010',reference:'Igor-DEMO-00085710',account:'Cuenta de ejemplo 10',accountId:'IG-1010',parking:'Quicentro Sur',date:'31/12/2026 09:00',method:'Visa · **** 1212',amount:550,status:'Aprobada',canReverse:true},
+  {id:'PTP-20261231-1011',reference:'Igor-DEMO-00085711',account:'Cuenta de ejemplo 11',accountId:'IG-1011',parking:'Aeropuerto',date:'31/12/2026 09:34',method:'Mastercard · **** 3434',amount:1650,status:'Aprobada',canReverse:true},
+  {id:'PTP-20261231-1012',reference:'Igor-DEMO-00085712',account:'Cuenta de ejemplo 12',accountId:'IG-1012',parking:'Lote HDV',date:'31/12/2026 10:27',method:'Mastercard · **** 5656',amount:5500,status:'Aprobada',canReverse:false},
+  {id:'PTP-20261231-1013',reference:'Igor-DEMO-00085713',account:'Cuenta de ejemplo 13',accountId:'IG-1013',parking:'Quicentro Sur',date:'31/12/2026 10:28',method:'Diners · **** 0902',amount:1650,status:'Rechazada',canReverse:false}
+ );
+ // Normalized demo data only. Real response names/fields require the API contract.
+ for(const [index,t] of transactions.entries()){
+  t.reference='Igor-'+(23900+index)+'-'+String(85702+index).padStart(8,'0');
+  const [day,month,year,hour,minute]=t.date.split(/[\/ :]/);
+  t.createdAt=year+'-'+month+'-'+day+'T'+hour+':'+minute+':00-05:00';
+  const brand=t.method.split(' · ')[0],lastFour=t.method.slice(-4),base=Math.round(t.amount/1.15);
+  const bank=brand==='Diners'?'Diners Club (ejemplo)':brand==='Mastercard'?'Banco de Guayaquil (ejemplo)':'Banco emisor de ejemplo';
+  t.apiData={
+   operation:{createdAt:t.date,reference:t.reference,id:t.id,site:'Urbapark · Sitio web (ejemplo)',description:'Recarga de saldo IGOR',ipAddress:'192.0.2.'+(index+1),response:t.status,reason:t.status==='Rechazada'?'43 · Rechazada, tarjeta reportada (ejemplo)':t.status==='Reembolsada'?'Reembolso registrado (ejemplo)':'00 · Transacción aprobada (ejemplo)',testMode:true,user:'Operador demo'},
+   banking:{brand,maskedCardNumber:'******'+lastFour,bank,brandType:'Tarjeta de crédito',installments:1,acquirerBank:'Banco adquirente de ejemplo'},
+   transaction:{currency:'USD',taxableBase:cash(base),vat:cash(t.amount-base),totalPaid:cash(t.amount),interest:cash(0),ice:cash(0),total:cash(t.amount),processedAt:t.date,authorization:t.status==='Rechazada'?'000000':String(100001+index),internalReference:'DEMO-'+(12977000+index),terminalNumber:'DEMO-0099',uniqueCode:'DEMO-'+(1777100+index),receipt:'DEMO-'+(879500+index),installmentValue:cash(t.amount),creditType:'Corriente',installments:1},
+   payer:{document:'CI ******'+String(index+1).padStart(4,'0'),names:t.account,email:'cliente'+(index+1)+'@ejemplo.com'},
+   additional:{sourcePlatform:'api (ejemplo)',tokenizationID:'DEMO-TOKEN-'+(index+1),instrumentParity:'DEMO-INSTRUMENTO-'+(index+1),cvvProvided:'N'},
+   reversal:{canReverse:t.canReverse,reason:t.canReverse?'Habilitado por la respuesta de ejemplo':'No habilitado por la respuesta de ejemplo'}
+  };
+ }
+
+ // Invoice/debit links belong to IGOR billing, not to the PTP API contract.
+ for(const [index,t] of transactions.entries()){
+  const charged=['Aprobada','Reembolsada'].includes(t.status);
+  t.debitId=charged?'DEB-DEMO-'+String(index+1).padStart(5,'0'):null;
+  const credit=Math.round(t.amount/1.1),service=t.amount-credit;
+  t.invoices=charged?[
+   {id:'FAC-DEMO-'+(index+1)+'-REC',number:'001-001-'+String(100001+index*2).padStart(9,'0'),type:'Recarga',amount:credit,currency:'USD',status:'Emitida'},
+   {id:'FAC-DEMO-'+(index+1)+'-SER',number:'001-001-'+String(100002+index*2).padStart(9,'0'),type:'Servicio',amount:service,currency:'USD',status:'Emitida'}
+  ]:[];
+ }
+
+ const refunds=[
+  {id:'REV-DEMO-H001',transactionId:transactions[3].id,reference:transactions[3].reference,accountId:transactions[3].accountId,account:transactions[3].account,parking:transactions[3].parking,amount:transactions[3].amount,currency:'USD',reason:'Solicitud del cliente (ejemplo)',actor:'Operador demo',createdAt:'2026-12-24T09:10:00-05:00',date:'24/12/2026 09:10',status:'Reembolsada'},
+  {id:'REV-DEMO-H002',transactionId:transactions[8].id,reference:transactions[8].reference,accountId:transactions[8].accountId,account:transactions[8].account,parking:transactions[8].parking,amount:transactions[8].amount,currency:'USD',reason:'Cobro duplicado (ejemplo)',actor:'Operador demo',createdAt:'2026-12-31T08:20:00-05:00',date:'31/12/2026 08:20',status:'Reembolsada'},
+ ];
+ const invoiceCancellationQueue=[];for(const reversal of refunds){const transaction=transactions.find(t=>t.id===reversal.transactionId);reversal.debitId=transaction?.debitId;reversal.invoices=(transaction?.invoices||[]).map(invoice=>({...invoice}));ptpQueueInvoicesForCancellation(reversal,reversal.invoices,invoiceCancellationQueue);}
+ let selected=null,phase='search',pending=false;
+ // canReverse is an internal permission normalized from the API response.
+ // These examples simulate that permission; the real API field is pending its contract.
+ const adapter={mode:'demo',async refundFull(id,reason){const transaction=transactions.find(t=>t.id===id);return ptpRefundTotal(transaction,reason,refunds,loggedInAdmin.name,invoiceCancellationQueue);}};
+ function panels(next){phase=next;q('#ptpSearchView').hidden=next!=='search';q('#ptpReviewView').hidden=!['review','confirm','success'].includes(next);q('#ptpHistoryView').hidden=next!=='history';q('#ptpInvoicesView').hidden=next!=='invoices';const group=next==='history'?'history':next==='invoices'?'invoices':'search';for(const [id,key] of [['#ptpSearchTab','search'],['#ptpHistoryTab','history'],['#ptpInvoicesTab','invoices']]){q(id).setAttribute('aria-pressed',String(group===key));q(id).classList.toggle('primary',group===key);}}
+ function badge(status){return '<span class="badge '+(['Aprobada','Reembolsada'].includes(status)?'green':['Rechazada','Pendiente'].includes(status)?'amber':'')+'">'+safe(status)+'</span>';}
+ function invoiceSummary(invoices){
+  if(!Array.isArray(invoices)||!invoices.length)return '<span class="muted small">Sin facturas asociadas</span>';
+  return '<ul class="ptp-invoice-list">'+invoices.map(invoice=>'<li><strong>'+safe(invoice.type)+'</strong><span>'+safe(invoice.number)+'</span><small>'+cash(invoice.amount)+'</small></li>').join('')+'</ul>';
+ }
+ function invoiceDetail(t){
+  return '<section class="ptp-api-section ptp-billing-detail"><h3>Facturas asociadas al débito IGOR</h3><p class="ptp-note">'+(t.debitId?'Débito: '+safe(t.debitId):'Sin débito generado en este ejemplo.')+'</p>'+invoiceSummary(t.invoices)+(t.invoices?.length?'<p class="ptp-note">Las facturas de recarga y servicio corresponden al mismo débito por '+cash(t.amount)+'. Datos de facturación de ejemplo.</p>':'')+'</section>';
+ }
+ function renderInvoiceQueue(){
+  const from=q('#ptpInvoicesFrom').value,to=q('#ptpInvoicesTo').value,error=ptpValidateDateRange(from,to);q('#ptpInvoicesError').textContent=error;q('#ptpInvoicesError').hidden=!error;if(error){q('#ptpInvoicesTable').innerHTML='';q('#ptpInvoicesCount').textContent='Corrige el rango de fechas para consultar las facturas.';return null;}
+  const ordered=invoiceCancellationQueue.filter(invoice=>ptpInDateRange(invoice.createdAt,from,to)).sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt)||a.number.localeCompare(b.number));
+  q('#ptpInvoicesCount').textContent=ordered.length+' de '+invoiceCancellationQueue.length+' facturas pendientes de anulación en el SRI, asociadas a reversos completados.';
+  q('#ptpInvoicesTable').innerHTML=ordered.length?'<table><thead><tr><th>Factura / concepto</th><th>Referencia / débito</th><th>Reverso</th><th>Cuenta</th><th>Valor de factura</th><th>Fecha del reverso</th><th>Estado interno</th></tr></thead><tbody>'+ordered.map(invoice=>'<tr><td><strong>'+safe(invoice.number)+'</strong><small>'+safe(invoice.type)+'</small></td><td>'+safe(invoice.reference)+'<small>'+safe(invoice.debitId)+'</small></td><td>'+safe(invoice.reversalId)+'<small>ID PTP: '+safe(invoice.transactionId)+'</small></td><td>'+safe(invoice.account)+'<small>'+safe(invoice.accountId)+'</small></td><td>'+cash(invoice.amount)+'</td><td>'+safe(invoice.date)+'</td><td><span class="badge amber">'+safe(invoice.status)+'</span></td></tr>').join('')+'</tbody></table>':'<p class="ptp-empty">No hay facturas pendientes de anulación que coincidan con el rango de fechas.</p>';
+  return ordered;
+ }
+ function showInvoiceQueue(){panels('invoices');renderInvoiceQueue();q('#ptpInvoicesTitle').focus({preventScroll:true});}
+ q('#ptpInvoiceFilters').onsubmit=e=>{e.preventDefault();if(demoSignedIn)renderInvoiceQueue();};
+ q('#ptpInvoicesClear').onclick=()=>{if(!demoSignedIn)return;q('#ptpInvoicesFrom').value='';q('#ptpInvoicesTo').value='';renderInvoiceQueue();};
+
+ function renderResults(){
+  const query=q('#ptpQuery').value.trim().toLocaleLowerCase('es'),status=q('#ptpStatus').value,key=searchKey(),from=q('#ptpDateFrom').value,to=q('#ptpDateTo').value,filtered=!!(query||status||from||to);
+  const dateError=ptpValidateDateRange(from,to);q('#ptpDateError').textContent=dateError;q('#ptpDateError').hidden=!dateError;if(dateError){q('#ptpResults').innerHTML='';q('#ptpResultCount').textContent='Corrige el rango de fechas para consultar.';return;}
+  const found=transactions.filter(t=>{const value=t[key].toLocaleLowerCase('es');return (!status||t.status===status)&&(!query||(key==='account'?value.includes(query):value===query))&&ptpInDateRange(t.createdAt,from,to);}).sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt)||b.id.localeCompare(a.id));
+  const shown=filtered?found:found.slice(0,10);
+  q('#ptpResultCount').textContent=filtered?found.length+' recargas encontradas de '+transactions.length+'. Ordenadas de más reciente a más antigua. Los filtros se combinan.':'Mostrando las '+shown.length+' recargas más recientes de '+transactions.length+'. Sin filtros aplicados.';
+  q('#ptpResults').innerHTML=shown.length?'<table><thead><tr><th>Fecha / medio de pago</th><th>Referencia IGOR / PTP</th><th>Cuenta / parqueadero</th><th>Valor total</th><th>Respuesta</th><th>Sitio / banco</th><th>Facturas asociadas</th><th>Acción</th></tr></thead><tbody>'+shown.map(t=>'<tr><td>'+safe(t.date)+'<small>'+safe(t.method)+'</small></td><td><button class="ptp-id-link" type="button" data-ptp-detail="'+safe(t.id)+'" aria-label="Abrir detalle de '+safe(t.reference)+'">'+safe(t.reference)+'</button><small>ID PTP: '+safe(t.id)+'</small></td><td>'+safe(t.account)+'<small>'+safe(t.accountId)+' · '+safe(t.parking)+'</small></td><td>'+cash(t.amount)+'</td><td>'+badge(t.status)+'</td><td>'+safe(t.apiData?.operation?.site||'No informado')+'<small>'+safe(t.apiData?.banking?.bank||'No informado')+'</small></td><td>'+invoiceSummary(t.invoices)+'</td><td>'+(ptpEligible(t)?'<button class="btn" type="button" data-ptp-review="'+safe(t.id)+'">REVERSAR</button>':'')+'</td></tr>').join('')+'</tbody></table>':'<p class="ptp-empty">No hay recargas que coincidan con la búsqueda.</p>';
+ }
+ function renderApiValue(value){
+  if(value===null||value===undefined||value==='')return '<span class="muted">No informado</span>';
+  if(typeof value==='boolean')return value?'Sí':'No';
+  if(Array.isArray(value))return value.length?'<ol class="ptp-api-array">'+value.map(item=>'<li>'+renderApiValue(item)+'</li>').join('')+'</ol>':'Sin registros';
+  if(typeof value==='object')return '<dl class="ptp-api-object">'+Object.entries(value).map(([key,item])=>'<div><dt>'+safe(apiLabels[key]||key)+'</dt><dd>'+renderApiValue(item)+'</dd></div>').join('')+'</dl>';
+  return safe(value);
+ }
+ const apiLabels={createdAt:'Creado el',reference:'Referencia IGOR / PTP',id:'ID de transacción',site:'Sitio',description:'Descripción',ipAddress:'Dirección IP',response:'Respuesta',reason:'Motivo',testMode:'En pruebas',user:'Usuario responsable',brand:'Franquicia / marca',maskedCardNumber:'Número de tarjeta',bank:'Banco',brandType:'Tipo de franquicia / marca',installments:'Cuotas',acquirerBank:'Banco adquirente',taxableBase:'Base imponible',vat:'IVA',totalPaid:'Total pagado',interest:'Valor interés',ice:'ICE',total:'Valor total',processedAt:'Fecha de procesamiento',authorization:'Autorización / CUS',internalReference:'Referencia interna',terminalNumber:'Número de terminal',uniqueCode:'Código único',receipt:'Recibo',installmentValue:'Valor cuota',creditType:'Tipo de crédito',document:'Documento',names:'Nombres',email:'Correo electrónico',canReverse:'Reverso disponible',currency:'Moneda',score:'Puntaje'};
+ function apiSection(title,values){return '<section class="ptp-api-section"><h3>'+safe(title)+'</h3>'+renderApiValue(values)+'</section>';}
+ function transactionDetails(t){
+  const payload=t.apiData;
+  const summary='<div class="ptp-detail-summary"><div><span>Total de la transacción</span><strong>'+cash(t.amount)+' <small>USD</small></strong></div>'+badge(t.status)+'<span>'+safe(t.account)+' · '+safe(t.accountId)+'</span></div>';
+  if(!payload||typeof payload!=='object')return summary+invoiceDetail(t)+'<p class="notice">No se recibió información adicional de la transacción.</p>';
+  const titles={operation:'Información de la operación',banking:'Datos bancarios',transaction:'Detalle transaccional',payer:'Pagador',additional:'Información adicional',reversal:'Disponibilidad de reverso'};
+  return summary+invoiceDetail(t)+'<div class="ptp-api-grid">'+Object.entries(payload).map(([key,value])=>apiSection(titles[key]||key,value)).join('')+'</div>';
+ }
+ function openTransactionDetail(id){
+  if(!demoSignedIn)return;const t=transactions.find(item=>item.id===id);if(!t)return;
+  selected=t.id;panels('review');
+  q('#ptpReviewView').innerHTML='<div class="ptp-heading"><div><h2 id="ptpReviewTitle" tabindex="-1">Detalle de la transacción PTP</h2><p class="ptp-note">'+safe(t.reference)+' · ID PTP: '+safe(t.id)+' · Datos de ejemplo.</p></div><div class="ptp-detail-actions"><button type="button" class="btn" data-ptp-action="search">Volver a resultados</button>'+(ptpEligible(t)?'<button type="button" class="btn primary" data-ptp-action="review">REVERSAR</button>':'')+'</div></div>'+transactionDetails(t);
+  q('#ptpReviewTitle').focus({preventScroll:true});
+ }
+
+ function details(t){const rows=[['Transacción PTP',t.id],['Referencia IGOR / PTP',t.reference],['Débito IGOR',t.debitId||'No informado'],['Cuenta',t.account+' · '+t.accountId],['Parqueadero',t.parking],['Fecha del pago',t.date],['Medio de pago',t.method],['Estado del pago',t.status],['Tipo de reverso','Reembolso completo']];return '<dl class="ptp-details">'+rows.map(([label,value])=>'<div><dt>'+label+'</dt><dd>'+safe(value)+'</dd></div>').join('')+'</dl><div class="ptp-total"><span>Valor completo a reembolsar</span><span>'+cash(t.amount)+'</span></div>'+invoiceDetail(t);}
+ function review(id){if(!demoSignedIn)return;const t=transactions.find(t=>t.id===id);if(!t)return;selected=t.id;panels('review');q('#ptpReviewView').innerHTML='<div class="ptp-heading"><h2 id="ptpReviewTitle" tabindex="-1">Revisar reembolso PTP</h2><button type="button" class="btn text" data-ptp-action="search">Volver a resultados</button></div>'+details(t)+(ptpEligible(t)?'<form id="ptpRefundForm"><div class="field"><label for="ptpReason">Motivo del reembolso</label><textarea class="ptp-reason" id="ptpReason" required minlength="5" maxlength="300" rows="3" placeholder="Describe el motivo (mínimo 5 caracteres)"></textarea></div><p id="ptpRefundError" class="error" role="alert" hidden></p><div class="promo-actions"><button type="button" class="btn" data-ptp-action="search">Cancelar</button><button type="submit" class="btn primary">Revisar confirmación</button></div></form>':'<div class="notice"><span>'+(t.status==='Reembolsada'?'Esta transacción ya fue reembolsada. No permite otro reverso.':'La respuesta de ejemplo no habilita el reverso de esta transacción.')+'</span></div>');q('#ptpReviewTitle').focus({preventScroll:true});}
+ function confirmation(reason){const t=transactions.find(t=>t.id===selected);if(!demoSignedIn||!ptpEligible(t))return;panels('confirm');q('#ptpReviewView').innerHTML='<h2 id="ptpReviewTitle" tabindex="-1">Confirmar reembolso completo</h2>'+details(t)+'<p><strong>Motivo:</strong> '+safe(reason)+'</p><form id="ptpConfirmForm"><label class="ptp-check"><input type="checkbox" required id="ptpConfirmed"><span>He verificado la transacción, la cuenta y el valor completo que se reembolsará.</span></label><p class="ptp-note">Se simulará el reembolso por '+cash(t.amount)+'. No se realizará una solicitud real a PTP.</p><p id="ptpRefundError" class="error" role="alert" hidden></p><div class="promo-actions"><button type="button" class="btn" data-ptp-action="edit">Volver al detalle</button><button type="submit" class="btn primary" id="ptpConfirmSubmit">Simular reembolso completo</button></div></form>';q('#ptpConfirmForm').onsubmit=async e=>{e.preventDefault();if(pending||phase!=='confirm'||!demoSignedIn||!e.target.reportValidity()||!q('#ptpConfirmed').checked)return;pending=true;q('#ptpConfirmSubmit').disabled=true;try{const record=await adapter.refundFull(t.id,reason);if(!demoSignedIn)return;panels('success');q('#ptpReviewView').innerHTML='<div class="ptp-success" role="status"><h2 id="ptpReviewTitle" tabindex="-1">Reembolso simulado registrado</h2><p>No se ha enviado dinero real.</p><p class="ptp-note">'+(record.invoices.length?record.invoices.length+' facturas asociadas registradas como pendientes de anulación en el SRI.':'No se recibieron facturas asociadas para este reverso.')+'</p></div>'+details(t)+'<p><strong>Reverso:</strong> '+safe(record.id)+'</p><p><strong>Motivo:</strong> '+safe(record.reason)+'</p><p class="ptp-note">Operador: '+safe(record.actor)+' · '+safe(record.date)+'</p><div class="promo-actions"><button type="button" class="btn" data-ptp-action="search">Buscar otra transacción</button><button type="button" class="btn primary" data-ptp-action="history">Ver historial de reversos</button><button type="button" class="btn" data-ptp-action="invoices">Ver facturas pendientes</button></div>';q('#ptpReviewTitle').focus({preventScroll:true});}catch(error){if(!demoSignedIn||phase!=='confirm')return;q('#ptpRefundError').textContent=error.message;q('#ptpRefundError').hidden=false;q('#ptpConfirmSubmit').disabled=false;}finally{pending=false;}};q('#ptpReviewTitle').focus({preventScroll:true});}
+ function filteredReversals(){
+  const account=q('#ptpHistoryAccount').value.trim().toLocaleLowerCase('es'),from=q('#ptpHistoryFrom').value,to=q('#ptpHistoryTo').value;
+  const error=ptpValidateDateRange(from,to);q('#ptpHistoryError').textContent=error;q('#ptpHistoryError').hidden=!error;
+  if(error)return null;
+  return refunds.filter(r=>r.status==='Reembolsada'&&(!account||String(r.accountId||'').toLocaleLowerCase('es')===account)&&ptpInDateRange(r.createdAt,from,to)).sort((a,b)=>Date.parse(b.createdAt)-Date.parse(a.createdAt)||b.id.localeCompare(a.id));
+ }
+ function renderHistory(){
+  const shown=filteredReversals();q('#ptpHistoryDownload').disabled=!shown?.length;
+  if(!shown){q('#ptpHistory').innerHTML='';q('#ptpHistoryCount').textContent='Corrige el rango de fechas para consultar o descargar.';return null;}
+  q('#ptpHistoryCount').textContent=shown.length+' de '+refunds.filter(r=>r.status==='Reembolsada').length+' reversos completados. Ordenados del más reciente al más antiguo.';
+  q('#ptpHistory').innerHTML=shown.length?'<table><thead><tr><th>Reverso</th><th>Referencia IGOR / PTP</th><th>Cuenta / parqueadero</th><th>Facturas asociadas</th><th>Valor completo</th><th>Estado / fecha</th><th>Motivo / operador</th></tr></thead><tbody>'+shown.map(r=>'<tr><td>'+safe(r.id)+'</td><td><strong>'+safe(r.reference)+'</strong><small>ID PTP: '+safe(r.transactionId)+'</small></td><td>'+safe(r.account)+'<small>'+safe(r.accountId)+' · '+safe(r.parking)+'</small></td><td>'+invoiceSummary(r.invoices)+'</td><td>'+cash(r.amount)+'</td><td>'+badge(r.status)+'<small>'+safe(r.date)+'</small></td><td>'+safe(r.reason)+'<small>'+safe(r.actor)+'</small></td></tr>').join('')+'</tbody></table>':'<p class="ptp-empty">'+(refunds.length?'No hay reversos que coincidan con los filtros.':'Todavía no hay reversos registrados.')+'</p>';
+  return shown;
+ }
+ function showHistory(){panels('history');renderHistory();q('#ptpHistoryTitle').focus({preventScroll:true});}
+ q('#ptpHistoryFilters').onsubmit=e=>{e.preventDefault();if(demoSignedIn)renderHistory();};
+ q('#ptpHistoryClear').onclick=()=>{if(!demoSignedIn)return;['#ptpHistoryAccount','#ptpHistoryFrom','#ptpHistoryTo'].forEach(id=>q(id).value='');renderHistory();};
+ q('#ptpHistoryDownload').onclick=()=>{
+  if(!demoSignedIn)return;const shown=renderHistory();if(!shown?.length)return;
+  const blob=new Blob([ptpBuildReversalCsv(shown)],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.href=url;link.download='IGOR_Reversos_PTP_'+ptpDateKey(new Date().toISOString())+'.csv';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ };
+
+ q('#ptpSearchForm').onsubmit=e=>{e.preventDefault();if(demoSignedIn)renderResults();};
+ q('#ptpSearchField').onchange=()=>{if(demoSignedIn)syncSearchField();};
+ q('#ptpResults').onclick=e=>{const detail=e.target.closest('[data-ptp-detail]');if(detail){openTransactionDetail(detail.dataset.ptpDetail);return;}const b=e.target.closest('[data-ptp-review]');if(b)review(b.dataset.ptpReview);};
+ q('#ptpClearFilters').onclick=()=>{if(!demoSignedIn)return;['#ptpQuery','#ptpStatus','#ptpDateFrom','#ptpDateTo'].forEach(id=>q(id).value='');renderResults();};
+ q('#ptpReviewView').addEventListener('submit',e=>{if(e.target.id!=='ptpRefundForm')return;e.preventDefault();if(!demoSignedIn||!e.target.reportValidity())return;const reason=q('#ptpReason').value.trim();if(reason.length<5){q('#ptpRefundError').textContent='Escribe un motivo de al menos 5 caracteres.';q('#ptpRefundError').hidden=false;return;}confirmation(reason);});
+ q('#ptpReviewView').onclick=e=>{if(pending)return;const b=e.target.closest('[data-ptp-action]');if(!b)return;const action=b.dataset.ptpAction;if(action==='search'){panels('search');renderResults();q('#ptpQuery').focus();}if(action==='review'||action==='edit')review(selected);if(action==='history')showHistory();if(action==='invoices')showInvoiceQueue();};
+ q('#ptpInvoicesTab').onclick=()=>{if(demoSignedIn&&!pending)showInvoiceQueue();};
+ q('#ptpSearchTab').onclick=()=>{if(!pending){panels('search');renderResults();}};q('#ptpHistoryTab').onclick=()=>{if(!pending)showHistory();};
+ q('#ptpBack').onclick=()=>{location.hash='inicio';showModule(false);q('#openPtpReversals').focus({preventScroll:true});};
+ const original=showModule;showModule=function(accountsOpen){const entering=q('#ptpScreen').hidden;original(accountsOpen);const active=demoSignedIn&&location.hash==='#reversos-ptp';q('#ptpScreen').hidden=!active;if(active){['#moduleHome','#supportApp','#promoScreen','#benefitsScreen','#advertisingScreen'].forEach(id=>{const el=q(id);if(el)el.hidden=true;});document.title='IGOR · Reversos PTP';if(entering){panels('search');renderResults();q('#ptpTitle').focus({preventScroll:true});}}else if(!demoSignedIn){selected=null;panels('search');q('#ptpReviewView').innerHTML='';}};
+ q('#openPtpReversals').onclick=()=>{if(!demoSignedIn)return;location.hash='reversos-ptp';showModule(false);};
+ renderResults();showModule(location.hash==='#cuentas');
+})();
+</script>
+
+<style id="friendlyLastModulesStyles">
+/* Visual refresh scoped to Reversos PTP and the direct Commercial Pop-ups module. */
+#openPtpReversals{--module-accent:#a94b22;--module-soft:#fff0e5;--module-edge:#f1c8ac;background:linear-gradient(145deg,#fff 40%,#fff4eb);border-color:#f1d9c8}
+#openCommercialPopups{--module-accent:#b72d69;--module-soft:#fce8f1;--module-edge:#efbad0;background:linear-gradient(145deg,#fff 40%,#fff0f6);border-color:#f2d0df}
+:is(#openPtpReversals,#openCommercialPopups){overflow:hidden;box-shadow:0 12px 32px #243d6510;transition:transform .2s,box-shadow .2s,border-color .2s}
+:is(#openPtpReversals,#openCommercialPopups)::before{content:"";position:absolute;top:0;left:28px;right:28px;height:4px;background:linear-gradient(90deg,var(--module-accent),var(--module-edge));border-radius:0 0 6px 6px}
+:is(#openPtpReversals,#openCommercialPopups)::after{content:"↗";position:absolute;top:29px;right:28px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--module-soft);color:var(--module-accent);font-size:21px}
+:is(#openPtpReversals,#openCommercialPopups) .module-card-icon{background:var(--module-soft);color:var(--module-accent);border:1px solid var(--module-edge);box-shadow:0 7px 18px #334b6810;border-radius:20px}
+:is(#openPtpReversals,#openCommercialPopups) .module-card-title{color:var(--module-accent)}
+:is(#openPtpReversals,#openCommercialPopups):not(:disabled):hover{background:linear-gradient(145deg,#fff,var(--module-soft));border-color:var(--module-accent);box-shadow:0 18px 34px #2539581c;transform:translateY(-3px)}
+#ptpScreen{--friendly-accent:#a94b22;--friendly-deep:#823914;--friendly-soft:#fff0e6;--friendly-border:#f0d3bc;--friendly-glow:#ffe4d0;--friendly-icon:linear-gradient(135deg,#db8a57,#b5572d)}
+#advertisingScreen.commercial-popups{--friendly-accent:#b72d69;--friendly-deep:#932151;--friendly-soft:#fcebf3;--friendly-border:#f0c9da;--friendly-glow:#ffe3ee;--friendly-icon:linear-gradient(135deg,#de729d,#c83e79)}
+:is(#ptpScreen,#advertisingScreen.commercial-popups){background:radial-gradient(ellipse at 90% 0,var(--friendly-glow),transparent 48%),linear-gradient(180deg,#f8fafc,#f2f5f9);color:#152b42}
+:is(#ptpScreen,#advertisingScreen.commercial-popups)>.promo-inner>.promo-top{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(115deg,#fff 15%,var(--friendly-soft));border:1px solid var(--friendly-border);border-radius:26px;padding:28px 30px;box-shadow:0 12px 32px #22354c08}
+:is(#ptpScreen,#advertisingScreen.commercial-popups)>.promo-inner>.promo-top::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:210px;height:210px;right:-75px;top:-95px;border:30px solid var(--friendly-border);border-radius:50%;opacity:.45}
+:is(#ptpScreen,#advertisingScreen.commercial-popups) .promo-top>div::before{content:"";display:block;width:54px;height:54px;border-radius:17px;margin-bottom:14px;background-color:var(--friendly-accent);background-image:var(--friendly-symbol),var(--friendly-icon);background-position:center;background-repeat:no-repeat;background-size:30px,100%;box-shadow:0 8px 18px #3543621a}
+#ptpScreen{--friendly-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='M4 7h12a5 5 0 0 1 0 10h-5M4 7l4-4M4 7l4 4M4 17h3'/%3E%3C/svg%3E")}
+#advertisingScreen.commercial-popups{--friendly-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='M3 4h18v16H3zM3 8h18M6 12h6M6 16h9M17 4v4'/%3E%3C/svg%3E")}
+:is(#ptpScreen,#advertisingScreen.commercial-popups) .promo-top h1{color:#172f49;font-size:clamp(26px,3vw,34px);line-height:1.2}
+:is(#ptpScreen,#advertisingScreen.commercial-popups) .promo-top>div>p:first-of-type{font-size:11px;letter-spacing:1.4px;font-weight:800;color:var(--friendly-accent);margin:0 0 8px}
+:is(#ptpScreen,#advertisingScreen.commercial-popups) .promo-top p{color:#52667d;max-width:640px}
+:is(#ptpScreen,#advertisingScreen.commercial-popups) .promo-top>.btn{background:#fff;border:1px solid var(--friendly-border);color:var(--friendly-deep);flex:none}
+:is(#ptpScreen,#advertisingScreen.commercial-popups) :is(.promo-form,.panel){background:#fff;border:1px solid var(--friendly-border);box-shadow:0 8px 24px #283a5608;border-radius:22px}
+:is(#ptpScreen,#advertisingScreen.commercial-popups) :is(h2,h3){color:#203a55}
+:is(#ptpScreen,#advertisingScreen.commercial-popups) .btn.primary{background:var(--friendly-accent);border-color:var(--friendly-accent);color:#fff;box-shadow:0 5px 12px #26354b12}
+:is(#ptpScreen,#advertisingScreen.commercial-popups) .btn.primary:hover{background:var(--friendly-deep);border-color:var(--friendly-deep)}
+:is(#ptpScreen,#advertisingScreen.commercial-popups) .btn:not(.primary):not(.danger){color:var(--friendly-deep)}
+:is(#ptpScreen,#advertisingScreen.commercial-popups) :is(button,input,select,textarea):focus-visible{outline-color:var(--friendly-deep);outline-offset:3px}
+:is(#ptpScreen,#advertisingScreen.commercial-popups) :is(input:not([type=checkbox]):not([type=file]),select,textarea){background:#fbfcff;border-color:#cbd9e6;border-radius:12px;color:#20384e}
+:is(#ptpScreen,#advertisingScreen.commercial-popups) .field>label{font-size:14px;font-weight:650;color:#334d65}
+:is(#ptpScreen,#advertisingScreen.commercial-popups) input[type=checkbox]{accent-color:var(--friendly-accent)}
+#ptpScreen>.promo-inner>.notice{background:#fff2e8;border:1px solid #f0d5c0;border-radius:14px;color:#824426;font-size:14px}
+#ptpScreen .ptp-tabs{background:#f6e8dd;border:1px solid #edcfb8;border-radius:16px;padding:5px;width:fit-content;gap:5px}
+#ptpScreen .ptp-tabs .btn{border-color:transparent;background:transparent;border-radius:11px;box-shadow:none}
+#ptpScreen .ptp-tabs .btn.primary{background:#fff;color:#a94b22;box-shadow:0 3px 10px #24435c14;border:1px solid #f0d9c9}
+#ptpScreen .ptp-filter{background:#fff8f2;border:1px solid #f1dfd1;border-radius:16px;padding:18px;margin-bottom:12px}
+#ptpScreen .ptp-filter :is(input,select){min-height:48px;background:#fff}
+#ptpScreen .ptp-table{border:1px solid #eedfd3;border-radius:15px}
+#ptpScreen th{color:#81543a;background:#fff0e4;font-size:12px;letter-spacing:.2px;padding-block:15px}
+#ptpScreen tbody tr:last-child td{border-bottom:0}
+#ptpScreen tbody tr:hover{background:#fffaf5}
+#ptpScreen td>.btn{background:#fff0e5;border-color:#efd0b8;color:#98441e;font-size:13px;white-space:nowrap}
+#ptpScreen .ptp-details div{background:#fffaf6;border-color:#eeded0;border-radius:14px}
+#ptpScreen .ptp-total{background:linear-gradient(110deg,#ffe7d4,#fff1e6);border:1px solid #ecc4a5;color:#84411e;border-radius:17px;padding:22px}
+#ptpScreen .ptp-empty{background:#fff9f4;min-height:110px;display:grid;place-items:center}
+#advertisingScreen.commercial-popups .ad-editor-head{margin-bottom:20px}
+#advertisingScreen.commercial-popups .ad-notice{background:#fff0f6;border-color:#f2cddd;color:#91385f;border-radius:15px}
+#advertisingScreen.commercial-popups .pub-pop-row{border-left:4px solid #e38cad;padding:18px;gap:18px;transition:box-shadow .2s,border-color .2s}
+#advertisingScreen.commercial-popups .pub-pop-row:hover{border-left-color:#b72d69;box-shadow:0 9px 22px #a8346910}
+#advertisingScreen.commercial-popups .pub-pop-row img{background:#fff0f6;border:1px solid #f0d4e0;border-radius:12px;width:86px;height:80px}
+#advertisingScreen.commercial-popups .pub-pop-row .btn{background:#fff6fa;border-color:#f2cede}
+#advertisingScreen.commercial-popups #popupUseExample{background:#fcebf3;border:1px solid #f0c9da;border-radius:12px;align-self:flex-start}
+#advertisingScreen.commercial-popups .pub-pop-origins{background:#fff8fb;border-color:#f2cede;border-radius:14px}
+@media(max-width:700px){:is(#ptpScreen,#advertisingScreen.commercial-popups)>.promo-inner>.promo-top{padding:23px;border-radius:20px;gap:22px}#ptpScreen .ptp-filter{padding:14px}#ptpScreen .ptp-tabs{width:100%}#ptpScreen .ptp-tabs .btn{flex:1;min-width:0;font-size:13px;padding-inline:10px}#advertisingScreen.commercial-popups .pub-pop-row{gap:12px;padding:15px}#advertisingScreen.commercial-popups .pub-pop-row img{width:68px;height:72px}}
+@media(prefers-reduced-motion:reduce){:is(#openPtpReversals,#openCommercialPopups),#advertisingScreen.commercial-popups .pub-pop-row{transition:none}:is(#openPtpReversals,#openCommercialPopups):not(:disabled):hover{transform:none}}
+
+</style>
+<style id="advertisingLaneOnlyStyles">#advertisingScreen:not(.commercial-popups) #adHub .pub-hub-grid{grid-template-columns:minmax(0,1fr);max-width:640px}</style>
 </body>
 </html>
